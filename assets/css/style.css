@@ -618,3 +618,4 @@ body{font-family:var(--sans)}
 .navbox{border:0;min-height:36px;padding:6px 12px;border-radius:6px;font-size:12px;color:var(--ink-2);background:none}
 .navbox:hover{background:none;color:var(--ink)}
 .navbox[aria-current]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+body::after{display:none!important}
