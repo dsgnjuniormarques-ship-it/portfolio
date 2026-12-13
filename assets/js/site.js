@@ -536,6 +536,7 @@
     }
     function wireBar() {
       var bar = main.querySelector('[data-nbar]'); if (!bar) return;
+      if (!main.querySelector('.nlock')) { bar.remove(); return; }
       var f = bar.querySelector('form'), inp = f.querySelector('input'), msg = bar.querySelector('.msg');
       bar.querySelector('[data-nopen]').addEventListener('click', function () { f.hidden = false; this.hidden = true; inp.focus(); });
       f.addEventListener('submit', function (e) {

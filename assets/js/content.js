@@ -35,8 +35,8 @@ window.SITE = {
       { src: "images/lettering/hero-5.svg", text: "Great design makes you feel something", split: 52 }
     ],
     heroHoldSeconds: 8,       // how long each one stays before the next is written
-    headline: "I design delightful products.",
-    intro: "Hello, I'm Evaldo! A product designer from Brazil, happily based in Stockholm. Products that are clear enough to trust, and crafted enough to enjoy. For 12 years I've done it mostly in fast-moving startups and scale-ups, from nationwide campaigns to B2B products built from zero. Have a look at some of my favorite work below!",
+    headline: "Designing delightful experiences.",
+    intro: "Hello, I'm Evaldo, a product designer from Brazil, based in Stockholm. I've always been obsessed with excellence: designing the best I possibly could with whatever I had, whether that was a tight deadline, a small team or a brand made of circles and squares. For 12 years, mostly in startups and scale-ups, that has meant products clear enough to trust and crafted enough to enjoy.",
     featuredTitle: "Case studies",
     featuredArt: "",          // e.g. "images/lettering/featured-work.svg"
     otherTitle: "Projects",
@@ -61,38 +61,44 @@ window.SITE = {
   // ---------- FEATURED CASE STUDIES (password protected) ----------
   caseStudies: [
     {
-      slug: "solutions-hub",
-      name: "Solutions Hub",
+      slug: "delightful-charts",
+      name: "Delightful Charts",
       company: "Funnel",
-      year: "2023",
-      line: "Helping new users find value on their own, from the first click",
-      tags: ["Product-led growth", "Onboarding", "Research"],
-      thumb: { src: "images/solutions-hub/thumb.webp", label: "Onboarding: what type of business are you?" },
-      title: "Solutions Hub.",
-      subtitle: "Designing for product-led growth.",
-      context: ["Funnel", "2023", "Product Designer", "Product-led growth team"],
-      summary: "In 2023 Funnel opened free sign-ups for everyone. That meant new users had to find value on their own, quickly, without a sales call. I was handpicked as the designer for the team that owned acquisition, activation, monetisation and onboarding.",
+      year: "2026",
+      line: "Designing a vision for how marketing data earns attention",
+      tags: ["Data visualization", "Interaction design", "Motion", "AI"],
+      thumb: { src: "images/charts/thumb.webp", label: "Delight is how data earns attention" },
+      title: "Delightful Charts.",
+      subtitle: "A vision for how marketing data earns attention.",
+      context: ["Funnel", "2026", "Vision work", "Data visualization"],
+      summary: ["Dashboards are where our customers spend their time with data, and most charts in the market look and behave the same. I believed charts could do more: invite touch, tell a story and earn trust.",
+        "So I designed a vision for how Funnel shows data, rooted in our four strategy pillars, and built it as a working prototype the whole company can click through."],
       outcomes: [
-        "37% increase in adoption of our dashboard feature",
-        "34% more sales-qualified leads, because users could try the product and see its value first",
-        "Components I designed for onboarding were reused across other parts of the product"
+        "I built an interactive vision prototype that defines how Funnel charts should look, move and behave",
+        "I designed 9 chart types, each with one signature interaction, plus ad creative widgets",
+        "I defined a motion grammar that ships as tokens next to color and type",
+        "I designed how AI builds custom widgets on top of real, live Funnel charts"
       ],
-      heroImages: [
-        { src: "images/solutions-hub/welcome.webp", label: "Onboarding starts by asking who you are", ratio: "2000/1422" },
-        { src: "images/solutions-hub/custom-fields.webp", label: "Ready-made custom fields map cross-channel data", ratio: "2000/1422" }
-      ],
-      stats: [
-        { n: "+37%", label: "dashboard feature adoption" },
-        { n: "+34%", label: "sales-qualified leads" },
-        { n: "40+", label: "slides of research synthesis" }
-      ],
+      heroImages: [],
+      stats: [],
       sections: [
-        { type: "decision", heading: "Build the case with research", text: "I spent weeks gathering insights from marketing, customer success, partners, past interviews with agencies and benchmarks of other tools, and turned them into a 40+ slide synthesis that shaped the work." },
-        { type: "decision", heading: "Connect the website and the product", text: "I designed Solutions Hub, a library of ready-made solutions that links the website to the app. New users pick a use case, self-serve their way to a free account and start from something useful instead of a blank page. A first moment that feels welcoming, not empty.", image: { src: "images/solutions-hub/hub-page.webp", label: "The full Solutions Hub page", caption: "The full Solutions Hub page. Scroll inside to see it all.", ratio: "784/2576", scroll: true } },
-        { type: "decision", heading: "Onboard people by who they are", text: "Agencies see and use Funnel differently from in-house marketers, even without extra benefits. So I designed tailored onboarding paths, each with a few simple, friendly ways to start seeing value.", image: { src: "images/solutions-hub/agencies.webp", label: "Agencies get offered assisted onboarding, not a sales call", ratio: "2000/1422" } },
-        { type: "image", image: { src: "images/solutions-hub/workspace.webp", label: "Agency path: set up the first client workspace", ratio: "2000/1422" } }
+        { type: "decision", heading: "Start from the strategy, not the chart",
+          text: "Before drawing a single chart, I tied the work to Funnel's four strategy pillars: an open platform, built for marketing, modeled and trusted, and automated. Each pillar shapes how we show data, and three tenets, Smart, Control and Confidence, decide how it feels. That way, delight isn't decoration. It's how the product keeps its promises." },
+        { type: "decision", heading: "Explore the vision",
+          text: "Click around. Every chart responds to touch, all with example data.",
+          prototype: { src: "prototypes/delightful-charts.html", label: "The Delightful Charts vision: an interactive prototype", w: 1440, h: 900 } },
+        { type: "decision", heading: "Three signature moments",
+          text: ["I defined three behaviors that make a chart feel like Funnel, used everywhere. The headline number is the tooltip: drag across a line and the big number follows your finger, so no hover box covers the data. Same data, new shape: when a view changes, every mark travels to its new place, so people never lose track. And the table is always one click away, in sync with the chart.",
+                 "Every chart type then gets one signature interaction of its own, from sorting bars with a click to scrubbing a scorecard's sparkline."],
+          image: { src: "images/charts/types.webp", label: "Chart types, each with one signature interaction", ratio: "1600/1048" } },
+        { type: "decision", heading: "Motion with meaning",
+          text: "Motion only helps if it's consistent. I designed a small motion grammar, a few timings used everywhere: fast for touch, slower for meaning. It ships as tokens next to color and type, so engineers and AI agents use the same rules." },
+        { type: "decision", heading: "Let AI write the block, keep the chart real",
+          text: ["AI always starts from our good defaults: our chart types, tokens and components. It writes a custom block only when nothing fits, and even then it places real Funnel charts inside it, so numbers stay live, themed and checked.",
+                 "People can always build the chart they want. When a choice works against reading the data, we say so once, build it anyway, and keep our recommendation one click away."] }
       ],
-      learned: "Personalizing an experience doesn't need new features. Sometimes it just needs a different first step."
+      tradeoff: "This is a vision, not a shipped feature. Building all of it at once would take far more than our team, so the vision gives us a direction to grow into, one chart and one interaction at a time.",
+      learned: "Delight is how data earns attention. When a chart responds to you, you trust it more and understand it faster."
     },
     {
       slug: "activate",
@@ -268,6 +274,40 @@ window.SITE = {
           ] }
       ],
       learned: "Still in progress, but it's already changing how I think. AI isn't a feature, it's a mindset. It sets a different tone, and it's a different game."
+    },
+    {
+      slug: "solutions-hub",
+      name: "Solutions Hub",
+      company: "Funnel",
+      year: "2023",
+      line: "Helping new users find value on their own, from the first click",
+      tags: ["Product-led growth", "Onboarding", "Research"],
+      thumb: { src: "images/solutions-hub/thumb.webp", label: "Onboarding: what type of business are you?" },
+      title: "Solutions Hub.",
+      subtitle: "Designing for product-led growth.",
+      context: ["Funnel", "2023", "Product Designer", "Product-led growth team"],
+      summary: "In 2023 Funnel opened free sign-ups for everyone. That meant new users had to find value on their own, quickly, without a sales call. I was handpicked as the designer for the team that owned acquisition, activation, monetisation and onboarding.",
+      outcomes: [
+        "37% increase in adoption of our dashboard feature",
+        "34% more sales-qualified leads, because users could try the product and see its value first",
+        "Components I designed for onboarding were reused across other parts of the product"
+      ],
+      heroImages: [
+        { src: "images/solutions-hub/welcome.webp", label: "Onboarding starts by asking who you are", ratio: "2000/1422" },
+        { src: "images/solutions-hub/custom-fields.webp", label: "Ready-made custom fields map cross-channel data", ratio: "2000/1422" }
+      ],
+      stats: [
+        { n: "+37%", label: "dashboard feature adoption" },
+        { n: "+34%", label: "sales-qualified leads" },
+        { n: "40+", label: "slides of research synthesis" }
+      ],
+      sections: [
+        { type: "decision", heading: "Build the case with research", text: "I spent weeks gathering insights from marketing, customer success, partners, past interviews with agencies and benchmarks of other tools, and turned them into a 40+ slide synthesis that shaped the work." },
+        { type: "decision", heading: "Connect the website and the product", text: "I designed Solutions Hub, a library of ready-made solutions that links the website to the app. New users pick a use case, self-serve their way to a free account and start from something useful instead of a blank page. A first moment that feels welcoming, not empty.", image: { src: "images/solutions-hub/hub-page.webp", label: "The full Solutions Hub page", caption: "The full Solutions Hub page. Scroll inside to see it all.", ratio: "784/2576", scroll: true } },
+        { type: "decision", heading: "Onboard people by who they are", text: "Agencies see and use Funnel differently from in-house marketers, even without extra benefits. So I designed tailored onboarding paths, each with a few simple, friendly ways to start seeing value.", image: { src: "images/solutions-hub/agencies.webp", label: "Agencies get offered assisted onboarding, not a sales call", ratio: "2000/1422" } },
+        { type: "image", image: { src: "images/solutions-hub/workspace.webp", label: "Agency path: set up the first client workspace", ratio: "2000/1422" } }
+      ],
+      learned: "Personalizing an experience doesn't need new features. Sometimes it just needs a different first step."
     }
   ],
 

@@ -596,3 +596,17 @@ mark{background:none;color:inherit;padding:0}
 .tradeoff{max-width:860px;margin:0 auto;padding:40px 44px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:14px}
 .tradeoff p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.55}
 @media (max-width:640px){.tradeoff{padding:28px 22px}}
+
+/* ===== type: Syne / Inter / IBM Plex Mono ===== */
+:root{--sans:'Inter',system-ui,sans-serif;--hand:'IBM Plex Mono',ui-monospace,monospace;--display:'Syne','Inter',sans-serif}
+body{font-family:var(--sans)}
+.hero-h,.sec-title h2,.pbar-title,.qh h2,.cs-title,.dec h2,.feed h3,.band .card h3,.people .t h2,.learned p,.stat .lbl,.next span,.brand,.sb-h{font-family:var(--display);letter-spacing:-.02em}
+.hero-h{font-weight:800;font-size:clamp(46px,8vw,124px);line-height:.95;letter-spacing:-.035em}
+.cs-title{font-weight:800}
+.brand{font-weight:700;font-size:21px}
+.learned p{font-weight:700}
+.band .card:first-child{grid-column:1/-1}
+.band .card:first-child .fig img{aspect-ratio:21/9}
+.band .card:first-child h3{font-size:clamp(28px,3vw,42px)}
+.band .card:first-child .fig img{aspect-ratio:2/1;object-fit:cover;object-position:center}
+.band .card:first-child .fig img{aspect-ratio:2/1!important}.band .card .fig img{aspect-ratio:16/10!important}
