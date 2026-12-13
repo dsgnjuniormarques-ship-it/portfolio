@@ -24,8 +24,8 @@
   function frame(kind, cls) {
     return '<svg class="sk frame ' + (cls || 'draw') + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + FRAME[kind] + '</svg>';
   }
-  var ARROW_R = '<svg class="sk px" viewBox="0 0 80 30" aria-hidden="true"><path d="M4,16 C25,13 50,18 74,15 M74,15 L60,5 M74,15 L61,26"/></svg>';
-  var ARROW_L = '<svg class="sk px" viewBox="0 0 60 24" aria-hidden="true"><path d="M56,12 C40,10 22,13 6,12 M6,12 L16,4 M6,12 L17,20"/></svg>';
+  var ARROW_R = '<svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+  var ARROW_L = '<svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>';
   var I = {
     arrow: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     copy: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
@@ -332,7 +332,7 @@
   };
   function projectsSection(H) {
     var cats = [];
-    ALL.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
+    S.projects.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
     var bar = '<div class="pbar" id="projects"><h2 class="pbar-title">' + esc(H.otherTitle) + '</h2>' +
       '<div class="pills" role="group" aria-label="Filter projects by category">' + cats.map(function (c) {
         return '<button class="pill" type="button" aria-pressed="false" data-cat="' + esc(c) + '"><span>' + esc(c) + '</span><span class="x" aria-hidden="true">' + I.x + '</span></button>';
@@ -340,13 +340,43 @@
       '<div class="views" role="group" aria-label="View">' +
         '<button class="vbtn" type="button" data-view="list" aria-pressed="true" aria-label="List view">' + VIEW_ICONS.list + '</button>' +
         '<button class="vbtn" type="button" data-view="grid" aria-pressed="false" aria-label="Grid view">' + VIEW_ICONS.grid + '</button></div></div>';
-    var grid = '<div class="pgrid" hidden>' + ALL.map(function (p) {
+    var grid = '<div class="pgrid" hidden>' + S.projects.map(function (p) {
       return '<a class="pcard" href="project.html?p=' + p.slug + '" data-cat="' + esc(p.category || '') + '">' + media(p.thumb) +
         '<span class="pc-info"><span class="pc-cat">' + esc(p.category || '') + '</span><b>' + esc(p.name) + '</b><span class="pc-meta">' + esc(p.company) + (p.year ? ' · ' + esc(p.year) : '') + '</span></span></a>';
     }).join('') + '</div>';
-    var list = feed(ALL, '', '', '', 'projects-list');
+    var list = feed(S.projects, '', '', '', 'projects-list');
     return '<section class="projects">' + bar + grid + list + '</section>';
   }
+  function quotesStrip() {
+    return '<section class="qstrip" aria-label="What people say about working with me"><p class="qs-h">People that love working with me</p><div class="qs-track" tabindex="0">' +
+      S.testimonials.map(function (q) {
+        return '<figure class="qs-card"><blockquote>“' + esc(q.text) + '”</blockquote><figcaption>' +
+          (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.name) + '</a>' : esc(q.name)) + '<span>' + esc(q.role) + '</span></figcaption></figure>';
+      }).join('') + '</div></section>';
+  }
+  function sideQuests(H) {
+    var groups = [];
+    (S.sideQuests || []).forEach(function (q) { var g = q.group || 'Other'; if (groups.indexOf(g) < 0) groups.push(g); });
+    return '<section class="quests" id="side-quests"><div class="qh"><h2>' + esc(H.questsTitle) + '</h2><p>' + esc(H.questsIntro) + '</p></div>' +
+      '<div class="qtabs" role="tablist" aria-label="Side quest groups">' + groups.map(function (g, k) {
+        var n = S.sideQuests.filter(function (q) { return (q.group || 'Other') === g; }).length;
+        return '<button role="tab" type="button" class="qtab" aria-selected="' + (k ? 'false' : 'true') + '" data-g="' + esc(g) + '">' + esc(g) + ' <span>' + n + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="qgrid">' + S.sideQuests.map(function (q) {
+        return '<a class="qcard" href="project.html?p=' + q.slug + '" data-g="' + esc(q.group || 'Other') + '"><span class="qimg">' + media({ src: q.thumb || q.images[0].src, label: q.name }) + '</span>' +
+          '<b>' + esc(q.name) + '</b><span class="qmeta">' + esc(q.company) + '</span></a>';
+      }).join('') + '</div></section>';
+  }
+  function initQuests(main) {
+    var sec = main.querySelector('.quests'); if (!sec) return;
+    function show(g) {
+      sec.querySelectorAll('.qtab').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-g') === g)); });
+      sec.querySelectorAll('.qcard').forEach(function (c) { c.hidden = c.getAttribute('data-g') !== g; });
+    }
+    sec.querySelectorAll('.qtab').forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-g')); }); });
+    var first = sec.querySelector('.qtab'); if (first) show(first.getAttribute('data-g'));
+  }
+
   function initProjects(main) {
     var sec = main.querySelector('.projects'); if (!sec) return;
     var on = [], view = 'list';
@@ -355,7 +385,7 @@
       sec.querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(on.indexOf(b.getAttribute('data-cat')) > -1)); });
       var ok = function (cat) { return !on.length || on.indexOf(cat) > -1; };
       sec.querySelectorAll('.pcard').forEach(function (c) { c.hidden = !ok(c.getAttribute('data-cat')); });
-      sec.querySelectorAll('.fp').forEach(function (a) { a.hidden = !ok(ALL[+a.getAttribute('data-k')].category); });
+      sec.querySelectorAll('.fp').forEach(function (a) { a.hidden = !ok(S.projects[+a.getAttribute('data-k')].category); });
       sec.querySelector('.pgrid').hidden = view !== 'grid';
       sec.querySelector('.feed').hidden = view !== 'list';
       sec.querySelectorAll('.vbtn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
@@ -468,14 +498,16 @@
       '<section class="hero">' +
         '<div class="hero-art">' + hero + '</div>' +
         '<p class="intro">' + H.intro + '</p>' +
-        '<a class="down" href="#work" aria-label="Scroll to featured work"><svg viewBox="0 0 34 52" aria-hidden="true"><path d="M17 3 C15.5 15 18.5 28 16.5 47"/><path d="M5 35 C9 39 13 44 16.5 48 C20 43 24.5 38 29 34"/><path d="M18.5 6 C17 20 19.5 30 17.5 44" style="stroke-width:1.6;opacity:.7"/></svg></a>' +
+        '<a class="down" href="#work" aria-label="Scroll to case studies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>' +
       '</section>' +
+      quotesStrip() +
       '<section class="band" id="work">' + sectionTitle(H.featuredTitle, H.featuredArt) +
         '<div class="cards">' + cards + '</div></section>' +
-      projectsSection(H);
+      projectsSection(H) + sideQuests(H);
 
     initFeeds(main);
     initProjects(main);
+    initQuests(main);
   }
 
   function caseStudy(main) {
@@ -562,6 +594,7 @@
         '</div></div>') +
         '<div class="stats">' + c.stats.map(function (s) { return '<div class="stat">' + frame('wide', 'draw thin') + '<span class="lbl">' + E(s.n) + '</span><span>' + E(s.label) + '</span></div>'; }).join('') + '</div>' +
         body +
+        (c.tradeoff ? '<section class="tradeoff"><span class="lbl">The trade-off</span>' + [].concat(c.tradeoff).map(function (t) { return '<p>' + E(t) + '</p>'; }).join('') + '</section>' : '') +
         (c.quote ? '<blockquote class="pull">“' + E(c.quote.text) + '”<cite>' + E(c.quote.by) + '</cite></blockquote>' : '') +
         '<section class="learned"><span class="lbl">What I learned</span><p>' + E(c.learned) + '</p></section>' +
         prevNext('case-study.html', list, idx);

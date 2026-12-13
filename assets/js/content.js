@@ -42,7 +42,7 @@ window.SITE = {
     otherTitle: "Projects",
     otherTitleAlt: "Eye candy",
     questsTitle: "Side quests",
-    questsIntro: "Hiring challenges, hackathons, school projects and things I made for fun. Too good to stay in a drawer.",
+    questsIntro: "Hackathons, hiring challenges, university projects and things I made for fun.",
     otherArt: "",
     peopleTitle: "People that love working with me",
     peopleArt: ""
@@ -166,6 +166,7 @@ window.SITE = {
         { type: "video", youtube: "J1AJcvoiaQQ", label: "Activate explained" },
         { type: "decision", heading: "Validate with every release", text: "I worked with design partners from the start, and put every meaningful update in front of 1 to 3 customers, about 15 conversations in total. I also mined Gong sales calls to hear how prospects described the problem in their own words, which kept every release grounded in real needs.", image: { src: "images/activate/gong-insights.webp", label: "Gong calls: what prospects said about conversions", ratio: "1350/1084" } }
       ],
+      tradeoff: ["Our ambitions were bigger than our team. I mapped the features that mattered most from customer feedback, and designed how each one would fit into the product.", "Then I made the call to go deep instead of wide: one feature, conversion uploads, expanded to as many ad platforms as possible, with the same consistent experience on every one of them."],
       learned: "A product can be great and still depend on things it doesn't control. Designing the knowledge around it mattered as much as the screens."
     },
     {
@@ -221,6 +222,7 @@ window.SITE = {
           ] }
       ],
       quote: { text: "You did not only solve one empty state. You started thinking about how illustrations should work across Funnel as a system.", by: "My manager" },
+      tradeoff: ["I wanted the illustrations to be more complex and modern, to challenge how plain our app felt. But our brand identity didn't allow that much boldness.", "So instead of fighting the brand, I let motion carry the delight. Simple shapes, but moving with meaning."],
       learned: "I learned to balance design excellence with the time I actually had, and that real value for users doesn't have to wait for perfect. Also: being designer, developer and PM at the same time is hard. Fun, but hard."
     },
     {
@@ -272,7 +274,7 @@ window.SITE = {
   // ---------- SIDE QUESTS (fun, challenges, school) ----------
   sideQuests: [
     {
-      slug: "ai-hackathon", category: "Product design", thumb: "images/sq/hackathon/final-1.webp", name: "A new home for Funnel", company: "Funnel AI hackathon",
+      slug: "ai-hackathon", group: "UX & UI design", category: "Product design", thumb: "images/sq/hackathon/final-1.webp", name: "A new home for Funnel", company: "Funnel AI hackathon",
       description: "Three days, two developers, one PM and me, in the year AI exploded. We ran it like a design sprint around one question: what if the first thing you saw in Funnel wasn't settings, but what's happening in your business? I designed a home page that turns data into insights you can follow, pin and dig into, like a news feed for your marketing. It stayed a concept, but it was a great excuse to imagine Funnel with AI at its core.",
       tags: ["Hackathon", "Design sprint", "AI"],
       images: [
@@ -284,17 +286,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "froot-loops", category: "Marketing", thumb: "images/sq/frootloops/poster.webp", name: "Froot Loops", company: "Photography course",
-      description: "The brief: set up a breakfast table, shoot it and build a campaign from the pictures. We shot the photos as a team, and my creative partner and I took on the visual design and the copy. A cereal that's all about color deserved an explosion of it. \"How about starting your day with more color?\" Honestly, one of the most fun projects I've ever done.",
-      tags: ["Photography", "Art direction", "Copywriting"],
-      images: [
-        { src: "images/sq/frootloops/banner-wide.webp", label: "\"How about starting your day with more color?\"", ratio: "2000/667" },
-        { src: "images/sq/frootloops/banner.webp", label: "\"Only those who've tried it know what it's like to start the day with more color.\"", ratio: "2000/900" },
-        { src: "images/sq/frootloops/poster.webp", label: "Poster", ratio: "1400/1980", narrow: true }
-      ]
-    },
-    {
-      slug: "itchy", category: "Product design", thumb: "images/sq/itchy/survey-start.webp", name: "Itchy", company: "Hiring challenge",
+      slug: "itchy", group: "UX & UI design", category: "Product design", thumb: "images/sq/itchy/survey-start.webp", name: "Itchy", company: "Hiring challenge",
       description: "Itchy makes skincare for people with eczema, and some of its products need a prescription. Until Itchy has its own dermatologists, my idea was to help people find a good one who prescribes what their skin actually needs, not what helps our sales. Starting with care builds trust, and once that relationship exists, people are more open to trying the rest of the range. I sketched the flow first, then designed a short survey that connects people with a dermatologist.",
       tags: ["Hiring challenge", "E-commerce", "Health"],
       images: [
@@ -307,19 +299,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "planet9", category: "Marketing", thumb: "images/sq/planet9/logo.webp", name: "Planet 9", company: "Hiring challenge · Early 2021",
-      description: "The brief was the brandbook itself: create an identity for Planet 9, \"The New Earth\". So I let the planet introduce itself. Modern, colorful, simple yet complex, and a bit cheeky: \"What would you expect from a new planet, am I right?\" Logo, color, type and graphic elements, all in its own voice.",
-      tags: ["Brand identity", "Hiring challenge"],
-      images: [
-        { src: "images/sq/planet9/hey-you.webp", label: "\"Hey you! Nice to meet you, I am Planet 9.\"", ratio: "1800/1012" },
-        { src: "images/sq/planet9/logo.webp", label: "Logo, horizontal and negative versions", ratio: "1800/1012" },
-        { src: "images/sq/planet9/colors.webp", label: "\"Colors never been so cool\"", ratio: "1800/1012" },
-        { src: "images/sq/planet9/type.webp", label: "Typography", ratio: "1800/1012" },
-        { src: "images/sq/planet9/elements.webp", label: "Graphic elements", ratio: "1800/1012" }
-      ]
-    },
-    {
-      slug: "gloot", category: "Product design", thumb: "images/sq/gloot/tournament.webp", name: "Casual gaming tournaments", company: "Hiring challenge for G-Loot",
+      slug: "gloot", group: "UX & UI design", category: "Product design", thumb: "images/sq/gloot/tournament.webp", name: "Casual gaming tournaments", company: "Hiring challenge for G-Loot",
       description: "The challenge: design a platform where casual gamers can jump into free tournaments. I started on paper, then built a small style guide with color, type, icons and components, and designed the landing page, the start page and a tournament page.",
       tags: ["Gaming", "Hiring challenge", "UI"],
       images: [
@@ -331,17 +311,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "pringles", category: "Packaging", name: "Pringles, 1920s edition", company: "Packaging design course",
-      description: "What if Pringles had launched in the 1920s? An Art Deco take on the can, the label and the lid, with an aged texture and a mustache that fits right in.",
-      tags: ["Packaging", "Illustration"],
-      images: [
-        { src: "images/sq/pringles/can.webp", label: "The can", ratio: "1/1", pair: true },
-        { src: "images/sq/pringles/lid.webp", label: "The lid", ratio: "1/1", pair: true },
-        { src: "images/sq/pringles/label.webp", label: "The label", ratio: "1800/1579" }
-      ]
-    },
-    {
-      slug: "furiend", category: "Product design", name: "FURiend", company: "Hiring challenge",
+      slug: "furiend", group: "UX & UI design", category: "Product design", name: "FURiend", company: "Hiring challenge",
       description: "Millions of animals are waiting in shelters and foster homes. The challenge was to help people find a pet that matches their lifestyle, considering breed, gender, age and health. A quick, fun one: 6 to 8 hours, from research to a mobile home screen that feels happy, vibrant and reliable.",
       tags: ["Mobile", "Hiring challenge"],
       images: [
@@ -351,7 +321,47 @@ window.SITE = {
       ]
     },
     {
-      slug: "la-boca", category: "Marketing", thumb: "images/sq/laboca/tango.webp", name: "La Boca", company: "Agex, our university agency",
+      slug: "planet9", group: "Marketing & communication", category: "Marketing", thumb: "images/sq/planet9/logo.webp", name: "Planet 9", company: "Hiring challenge · Early 2021",
+      description: "The brief was the brandbook itself: create an identity for Planet 9, \"The New Earth\". So I let the planet introduce itself. Modern, colorful, simple yet complex, and a bit cheeky: \"What would you expect from a new planet, am I right?\" Logo, color, type and graphic elements, all in its own voice.",
+      tags: ["Brand identity", "Hiring challenge"],
+      images: [
+        { src: "images/sq/planet9/hey-you.webp", label: "\"Hey you! Nice to meet you, I am Planet 9.\"", ratio: "1800/1012" },
+        { src: "images/sq/planet9/logo.webp", label: "Logo, horizontal and negative versions", ratio: "1800/1012" },
+        { src: "images/sq/planet9/colors.webp", label: "\"Colors never been so cool\"", ratio: "1800/1012" },
+        { src: "images/sq/planet9/type.webp", label: "Typography", ratio: "1800/1012" },
+        { src: "images/sq/planet9/elements.webp", label: "Graphic elements", ratio: "1800/1012" }
+      ]
+    },
+    {
+      slug: "like", group: "Marketing & communication", category: "Marketing", name: "Like", company: "Campaign concept",
+      description: "Like was an agency specialized in executive presentations. To sell the campaign idea, I made this key visual: the same steak, served two ways. \"The presentation is the main course.\" The full campaign would repeat it across different images, with the same content and a completely different presentation. Because that's exactly what Like does.",
+      tags: ["Campaign", "Art direction"],
+      images: [
+        { src: "images/sq/like/key-visual.webp", label: "\"The presentation is the main course\"", ratio: "1600/1200" }
+      ]
+    },
+    {
+      slug: "froot-loops", group: "University", category: "Marketing", thumb: "images/sq/frootloops/poster.webp", name: "Froot Loops", company: "Photography course",
+      description: "The brief: set up a breakfast table, shoot it and build a campaign from the pictures. We shot the photos as a team, and my creative partner and I took on the visual design and the copy. A cereal that's all about color deserved an explosion of it. \"How about starting your day with more color?\" Honestly, one of the most fun projects I've ever done.",
+      tags: ["Photography", "Art direction", "Copywriting"],
+      images: [
+        { src: "images/sq/frootloops/banner-wide.webp", label: "\"How about starting your day with more color?\"", ratio: "2000/667" },
+        { src: "images/sq/frootloops/banner.webp", label: "\"Only those who've tried it know what it's like to start the day with more color.\"", ratio: "2000/900" },
+        { src: "images/sq/frootloops/poster.webp", label: "Poster", ratio: "1400/1980", narrow: true }
+      ]
+    },
+    {
+      slug: "pringles", group: "University", category: "Packaging", name: "Pringles, 1920s edition", company: "Packaging design course",
+      description: "What if Pringles had launched in the 1920s? An Art Deco take on the can, the label and the lid, with an aged texture and a mustache that fits right in.",
+      tags: ["Packaging", "Illustration"],
+      images: [
+        { src: "images/sq/pringles/can.webp", label: "The can", ratio: "1/1", pair: true },
+        { src: "images/sq/pringles/lid.webp", label: "The lid", ratio: "1/1", pair: true },
+        { src: "images/sq/pringles/label.webp", label: "The label", ratio: "1800/1579" }
+      ]
+    },
+    {
+      slug: "la-boca", group: "University", category: "Marketing", thumb: "images/sq/laboca/tango.webp", name: "La Boca", company: "Agex, our university agency",
       description: "At university, our agency Agex worked with real clients. La Boca, an Argentinian restaurant, wanted digital marketing and branding inside the restaurant that made the most of being Argentinian. The concept: bring customers closer to Argentina, so they learn about its culture and feel immersed in it, from tango and Buenos Aires to bife de chorizo and dulce de leche.",
       tags: ["Branding", "Social", "Real client"],
       images: [
@@ -361,14 +371,6 @@ window.SITE = {
         { src: "images/sq/laboca/bife.webp", label: "Bife de chorizo", ratio: "1600/2270", pair: true },
         { src: "images/sq/laboca/postcard.webp", label: "A postcard from Argentina", ratio: "1600/2270", pair: true },
         { src: "images/sq/laboca/posts.webp", label: "Social posts", ratio: "1353/703" }
-      ]
-    },
-    {
-      slug: "like", category: "Marketing", name: "Like", company: "Campaign concept",
-      description: "Like was an agency specialized in executive presentations. To sell the campaign idea, I made this key visual: the same steak, served two ways. \"The presentation is the main course.\" The full campaign would repeat it across different images, with the same content and a completely different presentation. Because that's exactly what Like does.",
-      tags: ["Campaign", "Art direction"],
-      images: [
-        { src: "images/sq/like/key-visual.webp", label: "\"The presentation is the main course\"", ratio: "1600/1200" }
       ]
     }
   ],
@@ -497,7 +499,7 @@ window.SITE = {
 
   // ---------- ABOUT ----------
   about: {
-    photo: "images/about/me.webp?v=20261125061706",
+    photo: "images/about/me.webp?v=20261213153901",
     video: "",          // e.g. "images/about/me.mp4"
     videoPoster: "",    // e.g. "images/about/me.jpg"
     why: "I started designing before I knew the word for it. At 14, working in the same restaurant kitchen as my mom, I refused to just throw lettuce in a bowl. Every container was a canvas, and I loved watching people smile at their salads. Years later, a scholarship to study advertising showed me that what I loved was bigger than visuals: crafting a message that makes people feel something and see the world a little differently. That's still why I design.",
