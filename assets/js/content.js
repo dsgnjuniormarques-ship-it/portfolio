@@ -95,14 +95,7 @@ window.SITE = {
         { type: "decision", heading: "One frame for every widget",
           text: ["Delight doesn't scale if every chart is designed one by one. So I designed a widget taxonomy: one frame that every Funnel widget shares, whether it's built by a person, picked from a menu or written by AI. It defines every element a widget can have, from the title and insight to the big number, legend, data table, source and freshness.",
                  "Each zone stays in the same place at every size, and each widget type simply switches zones on or off. That makes the system scalable: it accounts for every use case we have, from scorecards and line charts to creatives and custom AI blocks, without ever losing the Funnel identity."],
-          carouselRatio: "16/10",
-          carousel: [
-            { src: "images/charts/tax-1-anatomy.webp", label: "Every element any widget can have, in one frame" },
-            { src: "images/charts/tax-2-sizes.webp", label: "Small or large, every zone stays in its place" },
-            { src: "images/charts/tax-3-switch.webp", label: "The same frame, switched on and off per widget type" },
-            { src: "images/charts/tax-4-master.webp", label: "Every element at once, drawn with design tokens" },
-            { src: "images/charts/tax-5-content.webp", label: "Filled in, before the chart details" }
-          ] },
+          prototype: { src: "prototypes/widget-taxonomy.html", label: "The widget taxonomy: pick a size or a widget type and watch the same frame adapt", w: 1440, h: 900 } },
         { type: "decision", heading: "Motion with meaning",
           text: "Motion only helps if it's consistent. I designed a small motion grammar, a few timings used everywhere: fast for touch, slower for meaning. It ships as tokens next to color and type, so engineers and AI agents use the same rules." },
         { type: "decision", heading: "Let AI write the block, keep the chart real",
@@ -165,12 +158,7 @@ window.SITE = {
         { type: "decision", heading: "Design the vision, ship the slice",
           text: ["From the workshop, I designed the vision for Activate: every offering in one place, from signals and audiences to customer journeys and data quality, with AI built into the flow instead of sitting beside it. Funnel AI opens next to the signal you're creating and already knows the context. Even a technical setup should feel calm and guided.",
                  "What we released was a slimmed-down version. It kept the same design for the core elements but left AI out. Building it would have needed the whole company behind it, and it wasn't a company priority yet."],
-          carouselRatio: "2000/1271",
-          carousel: [
-            { src: "images/activate/vision-1-signal.webp", label: "Creating a signal: destination, field mapping and sensible defaults" },
-            { src: "images/activate/vision-2-ai.webp", label: "Funnel AI in context, right next to the setup" },
-            { src: "images/activate/vision-3-preview.webp", label: "Data preview: see exactly what gets sent before you send it" }
-          ] },
+          prototype: { src: "prototypes/activate-signal.html", label: "Creating a signal with Funnel AI in context: click Ask Funnel AI, then Pre-select fields", w: 1440, h: 818 } },
         { type: "decision", heading: "Design for the parts we didn't own",
           text: "Each of the 7 ad platforms has its own rules, and part of the job, tracking, happens outside Funnel. We couldn't build all of it. So I removed every bit of friction I could inside the product, and designed the knowledge around it: help articles for every step of a conversion upload, and sales materials that let customer-facing teams explain Activate with confidence.",
           carouselRatio: "16/10",

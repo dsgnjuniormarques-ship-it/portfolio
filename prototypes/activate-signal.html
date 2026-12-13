@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate · Create a signal with Funnel AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1F2421;--ink2:#4A504C;--mute:#7C827E;--line:#E6E7E6;--line2:#EFEFEE;--bg:#FAFAFA;--card:#fff;
+  --green:#0B4D3B;--blue:#2F5BD3;--hs:#FF7A59;--chip:#EEF3FB;--ease:cubic-bezier(.2,.7,.2,1)
+}
+html,body{height:100%}
+body{font:14px/1.4 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:189px 1fr;height:100vh}
+
+/* sidebar */
+.side{border-right:1px solid var(--line);padding:14px 14px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.side .top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
+.logo{width:16px;height:16px}
+.side .top .acts{display:flex;gap:12px;color:var(--ink2)}
+.ws{border:1px solid var(--line);border-radius:4px;background:#fff;padding:6px 8px;font-size:12.5px;color:var(--ink2);display:grid;gap:4px;margin-bottom:14px}
+.ws span{display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws .ic{width:12px;height:12px}
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;gap:6px;padding:8px 4px;color:var(--ink2);text-decoration:none;font-size:12.5px}
+.nav a i{font-style:normal;font-size:9px;color:var(--mute)}
+.nav .sub{display:grid;gap:2px;margin:-2px 0 6px}
+.nav .sub a{padding:7px 8px;border-radius:4px;color:var(--ink)}
+.nav .sub a.on{background:#EDEDEC}
+.nav .sub .ic{width:14px;height:14px}
+.user{margin-top:auto;border:1px solid var(--line);border-radius:4px;background:#fff;padding:6px 8px;font-size:11.5px;display:flex;align-items:center;gap:6px;width:144px}
+.av{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#7E8FE0,#2F3A7A);flex:none}
+
+/* main card */
+.main{padding:8px 8px 8px 14px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;align-items:center;gap:14px;padding:0 16px 0 16px;height:50px;border-bottom:1px solid var(--line2);flex:none}
+.crumbs{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12.5px}
+.crumbs b{font-weight:600;color:var(--ink2);font-size:15px}
+.crumbs .ic{width:11px;height:11px}
+.hd .tools{margin-left:auto;display:flex;align-items:center;gap:16px;color:var(--ink2)}
+.ask{display:flex;align-items:center;gap:5px;border:1.5px solid var(--blue);border-radius:999px;padding:5px 10px;color:var(--ink);font-size:13px;transition:background .2s}
+.ask:hover{background:var(--chip)}
+.ask .ic{color:var(--blue);width:14px;height:14px}
+.ask.on{background:var(--chip)}
+
+.body{flex:1;overflow:auto;padding:16px 16px 72px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 0fr;gap:0;max-width:1220px;margin:0 auto;transition:grid-template-columns .5s var(--ease),gap .5s var(--ease)}
+.app.is-ai .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.formcol{width:100%;max-width:582px;margin:0 auto;transition:max-width .5s var(--ease)}
+.app.is-ai .formcol{max-width:none}
+
+/* form */
+.ftop{display:flex;align-items:center;gap:14px;margin:8px 0 16px}
+.ftop h1{font-size:15px;font-weight:500;display:flex;gap:6px;align-items:center}
+.ftop h1 .ic{width:11px;height:11px;color:var(--mute)}
+.ftop .test{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px}
+.ftop .test .ic{width:11px;height:11px}
+.save{background:#232323;color:#fff;border-radius:3px;padding:7px 9px;font-size:13px;display:flex;gap:5px;align-items:center}
+.save .ic{width:11px;height:11px}
+.sec{border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:16px;background:#fff}
+.lbl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.row{display:flex;align-items:center;gap:10px}
+.acct{margin-left:auto;border:1px solid var(--line);border-radius:3px;padding:6px 10px;display:flex;gap:7px;align-items:center;font-size:12.5px}
+.fld{margin-top:20px}
+.fld>p{font-size:12px}
+.sel{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-size:12px;padding:6px 4px 0;border-radius:3px}
+.sel .ic{width:11px;height:11px}
+.sel:hover{color:var(--ink)}
+.tg{width:24px;height:14px;border-radius:999px;background:#C9CBC9;position:relative;transition:background .25s;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.tg.on{background:#2A2A2A}
+.tg.on::after{transform:translateX(10px)}
+.tgl{display:flex;align-items:center;gap:6px;font-size:12px}
+.mapbar{display:flex;align-items:center;margin:14px 0 12px;font-size:12px;color:var(--ink2)}
+.mapbar .tgl{margin-left:auto;color:var(--ink)}
+.spark{width:12px;height:12px}
+.map{border:1px solid var(--line);border-radius:3px;display:grid;grid-template-columns:1fr 1fr 1fr 70px;min-height:178px;overflow:hidden}
+.map .h{border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:12px;padding:8px 6px;text-align:center;color:var(--ink);display:flex;gap:4px;justify-content:center;align-items:center;white-space:nowrap}
+.map .h:hover{background:#F6F7F6}
+.map .add{grid-row:1/3;grid-column:4;border-left:1px dashed var(--line);background:#FCFCFC;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2)}
+.map .empty{grid-column:1/4;display:flex;align-items:center;justify-content:center;gap:16px;font-size:12.5px;color:var(--ink);padding:30px 16px}
+.map .empty svg{width:62px;height:52px;flex:none}
+.exp{margin-left:auto;color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--ink2);transition:all .2s}
+.chip.on{border-color:#9DB3D8;background:var(--chip);color:var(--ink)}
+.sub-l{font-size:12px;color:var(--ink2);margin-top:20px;display:flex;gap:4px;align-items:center}
+.sub-l .ic{width:9px;height:9px}
+.trig{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
+.trig .tgl{gap:8px}
+.trig .new{color:var(--mute)}
+
+/* AI panel */
+.ai{min-width:0;overflow:hidden;opacity:0;transform:translateX(24px);transition:opacity .35s .1s,transform .5s var(--ease)}
+.app.is-ai .ai{opacity:1;transform:none}
+.aip{border:1px solid var(--line);border-radius:12px;height:100%;min-height:676px;display:flex;flex-direction:column;padding:16px 16px 14px;background:linear-gradient(160deg,#fff 0%,#FBFBFD 55%,#F7F8FC 100%);position:relative}
+.aip .top{display:flex;align-items:center;padding:6px 8px}
+.ctx{font-size:15px;color:var(--ink2);display:flex;gap:4px;align-items:center}
+.ctx b{font-weight:700;color:var(--ink)}
+.ctx .ic{width:12px;height:12px}
+.aip .top .w{margin-left:auto;display:flex;gap:16px;color:var(--ink2)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:10px 4px}
+.sugg{display:flex;gap:10px;overflow:hidden;margin:0 -16px 0 0;transition:opacity .3s,max-height .4s var(--ease);max-height:200px}
+.sg{flex:0 0 188px;border-radius:6px;padding:14px 12px;text-align:left;font-size:12.5px;line-height:1.45;color:var(--ink2);transition:transform .2s var(--ease),box-shadow .2s}
+.sg b{display:block;color:var(--ink);font-weight:700;margin-bottom:8px}
+.sg:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,40,60,.08)}
+.sg:nth-child(1){background:linear-gradient(140deg,#E3F3EA,#EEF3F8)}
+.sg:nth-child(2){background:linear-gradient(140deg,#E6EEF5,#EEF0F8)}
+.sg:nth-child(3){background:linear-gradient(140deg,#E4EAF7,#EDE9F8)}
+.input{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;gap:8px;padding:12px 12px;font-size:14.5px}
+.input .plus{color:var(--blue);width:14px;height:14px}
+.input input{flex:1;border:0;outline:0;font:inherit;color:var(--ink);background:none}
+.input input::placeholder{color:var(--ink)}
+.send{width:26px;height:26px;border-radius:50%;background:#1E1E1E;color:#fff;display:grid;place-items:center}
+.send .ic{width:13px;height:13px}
+.legal{font-size:8.5px;color:var(--ink2);text-align:center;margin-top:14px;line-height:1.5}
+.bub{align-self:flex-end;background:#F0F1F3;border-radius:10px 10px 2px 10px;padding:8px 11px;font-size:12.5px;max-width:80%;animation:pop .35s var(--ease)}
+.ans{font-size:12.5px;line-height:1.55;color:var(--ink);max-width:92%;animation:pop .4s var(--ease)}
+.ans .who{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);margin-bottom:4px}
+.ans .who .ic{width:12px;height:12px;color:var(--blue)}
+.ans ul{margin:6px 0 0 16px}
+.dots{display:flex;gap:4px;padding:6px 2px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#B9BEC9;animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* preview state */
+.app.is-pv .aip{min-height:0}
+.app.is-pv .sugg{opacity:0;max-height:0;pointer-events:none}
+.app.is-pv .adv,.app.is-pv .mapwrap{display:none}
+.prev{display:none;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px auto 0;max-width:1220px;animation:pop .45s var(--ease)}
+.app.is-pv .prev{display:block}
+.prev .row{margin-bottom:16px}
+.prev .lbl{text-transform:none;letter-spacing:0;font-size:11px}
+.prev .lbl span{text-transform:uppercase;letter-spacing:.04em}
+.prev .r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:11.5px;color:var(--ink)}
+.prev .r .ic{width:12px;height:12px}
+.tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);border:1px solid var(--line);border-radius:3px;max-width:850px;font-size:12px;overflow:hidden}
+.tbl .g{background:#FAFAFA;border-bottom:1px solid var(--line);padding:9px;text-align:center;display:flex;justify-content:center;gap:4px;align-items:center}
+.tbl .g.u{grid-column:1/4;border-right:1px solid var(--line)}
+.tbl .g.v{border-right:1px solid var(--line)}
+.col{border-right:1px solid var(--line);min-width:0}
+.col .ch{display:flex;align-items:center;gap:5px;padding:7px 6px;border-bottom:1px solid var(--line);font-size:12.5px}
+.col .ch .dot{margin-left:auto;color:var(--ink2)}
+.hs{width:12px;height:12px;flex:none}
+.col .cells{padding:22px 2px 0}
+.col .c{padding:4px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:23px;animation:pop .4s var(--ease) both}
+.ctime{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink2);font-size:12px;padding:20px 40px;gap:10px;line-height:1.55}
+.ctime svg{width:54px;height:50px}
+
+.hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#1E1E1E;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;font-size:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5;transition:opacity .3s}
+.hint button{background:#fff;color:#1E1E1E;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600}
+.hint.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="right" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
+  <symbol id="spark" viewBox="0 0 16 16"><path d="M7 1.5l1.2 3.3L11.5 6 8.2 7.2 7 10.5 5.8 7.2 2.5 6l3.3-1.2zM12.5 9.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="hs" viewBox="0 0 16 16"><circle cx="10" cy="9.5" r="2.6" fill="none" stroke="#FF7A59" stroke-width="1.6"/><path d="M10 6.9V3.5M3 3.5l4.8 4.2M3.8 14l4.1-3" stroke="#FF7A59" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="3" r="1.3" fill="#FF7A59"/><circle cx="2.6" cy="3" r="1.3" fill="#FF7A59"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="side">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 16 16"><path d="M1 1h5v14H1zM7 1h4v4H7zM12 1h3v3h-3zM7 6h4v4H7z" fill="#0B4D3B"/></svg>
+      <div class="acts"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="ic" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 018 0v4l1 1.5H3zM6.5 14h3"/></svg></div>
+    </div>
+    <div class="ws">
+      <span><svg class="ic" viewBox="0 0 16 16"><path d="M3 14V2h10v12zM6 5h1M9 5h1M6 8h1M9 8h1M7 14v-3h2v3"/></svg>Northwind</span>
+      <span><svg class="ic" viewBox="0 0 16 16"><path d="M4 4h9v9H4zM2 11V2h9"/></svg>Northwind Master…</span>
+    </div>
+    <nav class="nav">
+      <a>Insights <i>›</i></a><a>Your data <i>›</i></a><a>Plan <i>›</i></a><a>Report <i>›</i></a><a>Measure <i>›</i></a><a>Activate <i>⌄</i></a>
+      <div class="sub">
+        <a class="on"><svg class="ic" viewBox="0 0 16 16"><path d="M8 8a.8.8 0 100 .1M5.2 10.8a4 4 0 115.6 0M3 13a7 7 0 1110 0"/></svg>Signals</a>
+        <a><svg class="ic" viewBox="0 0 16 16"><use href="#spark"/></svg>Enhanced signals</a>
+        <a><svg class="ic" viewBox="0 0 16 16"><circle cx="5" cy="5" r="2"/><circle cx="11" cy="5" r="2"/><path d="M1.5 13c0-2.5 1.6-4 3.5-4s3.5 1.5 3.5 4M8 11c.5-1.3 1.6-2 3-2 1.9 0 3.5 1.5 3.5 4"/></svg>Audiences</a>
+        <a><svg class="ic" viewBox="0 0 16 16"><path d="M3 2v5a3 3 0 006 0V5a2 2 0 014 0v9M11 12l2 2 2-2"/></svg>Customer journeys</a>
+        <a><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="6" r="4"/><path d="M5.5 9.5L5 15l3-1.5 3 1.5-.5-5.5"/></svg>Data quality</a>
+        <a><svg class="ic" viewBox="0 0 16 16"><path d="M8 1.5l5.5 2v4c0 3.5-2.5 6-5.5 7-3-1-5.5-3.5-5.5-7v-4z"/></svg>Coverage and security</a>
+      </div>
+      <a>Export <i>›</i></a><a>More <i>⋮</i></a>
+    </nav>
+    <div class="user"><span class="av"></span>Alex Morgan</div>
+  </aside>
+
+  <main class="main">
+    <div class="card">
+      <header class="hd">
+        <div class="crumbs">Home <svg class="ic" viewBox="0 0 16 16"><use href="#right"/></svg> Activate <svg class="ic" viewBox="0 0 16 16"><use href="#right"/></svg> … <svg class="ic" viewBox="0 0 16 16"><use href="#right"/></svg> … <svg class="ic" viewBox="0 0 16 16"><use href="#right"/></svg> <b>Create Google Ads signal</b></div>
+        <div class="tools">
+          <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <svg class="ic" viewBox="0 0 16 16"><path d="M8 3.5C6.5 2.5 4 2.5 1.5 3v10c2.5-.5 5-.5 6.5.5 1.5-1 4-1 6.5-.5V3c-2.5-.5-5-.5-6.5.5zM8 3.5v10"/></svg>
+          <svg class="ic" viewBox="0 0 16 16"><path d="M2.5 10V8a5.5 5.5 0 0111 0v2M2.5 9.5h2v4h-2zM11.5 9.5h2v4h-2z"/></svg>
+          <button class="ask" id="askBtn"><svg class="ic" viewBox="0 0 16 16"><use href="#spark"/></svg>Ask Funnel AI</button>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="grid">
+          <div class="formcol">
+            <div class="ftop">
+              <h1>Sales_qualified_lead_1200 <svg class="ic" viewBox="0 0 16 16"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></h1>
+              <button class="test"><svg class="ic" viewBox="0 0 16 16"><path d="M6 2h4M7 2v4L3.5 13h9L9 6V2"/></svg>Test upload</button>
+              <button class="save">Save signal <svg class="ic" viewBox="0 0 16 16"><use href="#chev"/></svg></button>
+            </div>
+
+            <section class="sec">
+              <div class="row"><span class="lbl">Destination details</span><span class="acct"><span class="av"></span>alex@northwind.example</span></div>
+              <div class="fld"><p>Google Ads account</p><button class="sel">Northwind Performance Marketing <svg class="ic" viewBox="0 0 16 16"><use href="#chev"/></svg></button></div>
+              <div class="fld"><p>Conversion action</p><button class="sel">sales-qualified-lead-demo-0042 <svg class="ic" viewBox="0 0 16 16"><use href="#chev"/></svg></button></div>
+            </section>
+
+            <section class="sec">
+              <div class="row"><span class="lbl">Field mapping</span><button class="exp" id="expBtn" aria-label="Expand"><svg class="ic" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button></div>
+              <div class="mapbar"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;margin-right:5px"><path d="M2 3h12L9.5 8.5V13l-3-1.5v-3z"/></svg>All Data Sources
+                <label class="tgl">Pre-select fields <svg class="spark ic" viewBox="0 0 16 16"><use href="#spark"/></svg><button class="tg" id="pre" aria-label="Pre-select fields"></button></label></div>
+              <div class="mapwrap">
+                <div class="map">
+                  <button class="h">+ User Identifier (required)</button><button class="h">+ Conversion value</button><button class="h">+ Conversion time</button>
+                  <button class="add">+ field</button>
+                  <div class="empty">
+                    <svg viewBox="0 0 62 52" fill="none" stroke="#5B605C" stroke-width="1.2"><ellipse cx="26" cy="44" rx="20" ry="3" fill="#F0F0F0" stroke="none"/><rect x="12" y="10" width="28" height="30" rx="3" fill="#fff"/><path d="M16 18h20M16 25h20M16 32h20"/><circle cx="19" cy="14" r=".8" fill="#5B605C"/><circle cx="22" cy="14" r=".8" fill="#5B605C"/><circle cx="25" cy="14" r=".8" fill="#5B605C"/><circle cx="42" cy="14" r="8" fill="#fff"/><path d="M48 20l6 6"/></svg>
+                    <span>After selecting fields, a data preview appears.<br>Adding more fields improves matching.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="sec adv">
+              <div class="row"><span class="lbl">Advanced settings</span><label class="tgl" style="margin-left:auto">Default settings (recommended) <button class="tg on" aria-label="Default settings"></button></label></div>
+              <p class="sub-l" style="margin-top:28px">Conversion window <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5v.1"/></svg></p>
+              <div class="chips" id="win"><button class="chip on">7 days</button><button class="chip">14 days</button><button class="chip">60 days</button><button class="chip">90 days (max)</button><button class="chip">Custom</button></div>
+              <p class="sub-l">Upload triggers <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5v.1"/></svg></p>
+              <div class="trig"><label class="tgl">Click ID (GCLID) <button class="tg on"></button></label><label class="tgl">Email <button class="tg on"></button></label><label class="tgl">Phone number <button class="tg on"></button></label><span class="new">+ New trigger</span></div>
+            </section>
+          </div>
+
+          <aside class="ai" aria-label="Funnel AI">
+            <div class="aip">
+              <div class="top">
+                <span class="ctx">Context: <b>Activate</b><svg class="ic" viewBox="0 0 16 16"><use href="#chev"/></svg></span>
+                <div class="w">
+                  <svg class="ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M6 3v10"/></svg>
+                  <svg class="ic" viewBox="0 0 16 16"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg>
+                  <button id="closeAi" aria-label="Close"><svg class="ic" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                </div>
+              </div>
+              <div class="msgs" id="msgs"></div>
+              <div class="sugg" id="sugg">
+                <button class="sg" data-q="Which fields should I map for the best match rate?"><b>Field mapping strategy</b>Map email and phone next to the click ID. More identifiers, more matches.</button>
+                <button class="sg" data-q="How do I help Google optimize for revenue?"><b>Scaling &amp; Optimization</b>Send a conversion value so bidding learns what a lead is worth.</button>
+                <button class="sg" data-q="How can I check the data before the first upload?"><b>Data Preview &amp; Validation</b>See exactly what gets sent, and test it before going live.</button>
+              </div>
+              <form class="input" id="ask"><svg class="plus ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg><input id="q" placeholder="Ask Funnel AI" autocomplete="off"><button class="send" aria-label="Send"><svg class="ic" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></form>
+              <p class="legal">Your data chats are private and visible only to you. Share charts and tables with<br>colleagues to collaborate. Funnel can make mistakes. Check our Terms &amp; Conditions.</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="prev" aria-label="Data preview">
+          <div class="row"><span class="lbl"><span>Field mapping</span> - Data preview</span>
+            <div class="r"><span style="display:flex;gap:4px;align-items:center"><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6 6l4 2-4 2z"/></svg>Open in data explorer</span><button id="colBtn" aria-label="Collapse"><svg class="ic" viewBox="0 0 16 16"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg></button></div></div>
+          <div class="tbl" id="tbl"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="hint" id="hint"><span id="hintT">Try it: open Funnel AI next to the setup</span><button id="hintB">Ask Funnel AI</button></div>
+
+<script>
+(function(){
+  var app=document.getElementById('app'),msgs=document.getElementById('msgs'),hint=document.getElementById('hint'),hintT=document.getElementById('hintT'),hintB=document.getElementById('hintB');
+  var rows=[
+    ['EAIaIQobChMIr5eJ8-x','emily.ward@example.com','+1 415 555 0176','$1,200'],
+    ['Cj0KCQiA7OqrBhD9AR','rajiv.khan@example.com','+44 20 7946 0810','$950'],
+    ['EAIaIQobChMIpP-dlK','sofia.martin@example.com','+61 2 5550 3142','$2,400'],
+    ['Cj0KCQiAwZObBhD9AR','lucas.green@example.com','+81 3 4520 0871','$600'],
+    ['Cj0KCQiA5pScBhD9AR','hannah.wu@example.com','+49 30 2218 0645','$1,800'],
+    ['EAIaIQobChMIqT-8wQ','mark.patel@example.com','+33 1 86 65 0203','$1,200'],
+    ['Cj0KCQiA5pScBhD9ZX','claire.santos@example.com','+55 11 4002 0922','$3,100'],
+    ['EAIaIQobChMIv6qP-8','noah.berg@example.com','+46 8 559 187 54','$750'],
+    ['Cj0KCQiAkMGcBhD9AR','julia.foster@example.com','+34 91 458 0321','$1,450']
+  ];
+  var cols=[['gclid',0],['email',1],['phone_number',2],['lifecycle_value',3]];
+  function buildTable(){
+    var h='<div class="g u">+ User Identifier (required)</div><div class="g v">+ Conversion value</div><div class="g">+ Conversion time</div>';
+    cols.forEach(function(c,ci){
+      h+='<div class="col"><div class="ch"><svg class="hs" viewBox="0 0 16 16"><use href="#hs"/></svg>'+c[0]+'<span class="dot">⋮</span></div><div class="cells">'+
+        rows.map(function(r,i){return '<div class="c" style="animation-delay:'+(ci*60+i*35)+'ms">'+r[c[1]]+'</div>';}).join('')+'</div></div>';
+    });
+    h+='<div class="ctime"><svg viewBox="0 0 54 50" fill="none" stroke="#5B605C" stroke-width="1.2"><ellipse cx="27" cy="44" rx="20" ry="3" fill="#F0F0F0" stroke="none"/><rect x="16" y="6" width="22" height="30" rx="2" fill="#fff"/><rect x="22" y="3" width="10" height="5" rx="1" fill="#fff"/><path d="M23 24c2 2 6 2 8 0"/></svg>If no conversion time is selected, Funnel uses the upload time. Change this in Advanced settings.</div>';
+    document.getElementById('tbl').innerHTML=h;
+  }
+  function setHint(t,b,fn){ if(!t){hint.classList.add('gone');return;} hint.classList.remove('gone'); hintT.textContent=t; hintB.textContent=b; hintB.onclick=fn; }
+  function openAi(){ app.classList.add('is-ai'); document.getElementById('askBtn').classList.add('on'); if(!app.classList.contains('is-pv')) setHint('Now pick a suggestion, or turn on Pre-select fields','Pre-select fields',preselect); }
+  function closeAi(){ app.classList.remove('is-ai','is-pv'); document.getElementById('askBtn').classList.remove('on'); document.getElementById('pre').classList.remove('on'); msgs.innerHTML=''; setHint('Try it: open Funnel AI next to the setup','Ask Funnel AI',openAi); }
+  function say(q,answer,after){
+    msgs.insertAdjacentHTML('beforeend','<div class="bub">'+q+'</div><div class="dots"><i></i><i></i><i></i></div>');
+    setTimeout(function(){ var d=msgs.querySelector('.dots'); if(d) d.remove();
+      msgs.insertAdjacentHTML('beforeend','<div class="ans"><div class="who"><svg class="ic" viewBox="0 0 16 16"><use href="#spark"/></svg>Funnel AI</div>'+answer+'</div>'); if(after) after(); },900);
+  }
+  function preselect(){
+    if(!app.classList.contains('is-ai')) openAi();
+    if(app.classList.contains('is-pv')) return;
+    document.getElementById('pre').classList.add('on');
+    setHint(null);
+    say('Pre-select the fields for this signal','I found 4 matching fields in HubSpot and mapped them:<ul><li><b>gclid</b>, <b>email</b> and <b>phone_number</b> as user identifiers</li><li><b>lifecycle_value</b> as the conversion value</li></ul>Three identifiers should give you a strong match rate. The preview below shows exactly what gets sent.',function(){
+      buildTable(); app.classList.add('is-pv');
+      setTimeout(function(){ setHint('That is the whole flow','Start over',closeAi); },1600);
+    });
+  }
+  document.getElementById('askBtn').onclick=function(){ app.classList.contains('is-ai')?closeAi():openAi(); };
+  document.getElementById('closeAi').onclick=closeAi;
+  document.getElementById('pre').onclick=function(e){ e.preventDefault(); if(this.classList.contains('on')) closeAi(); else preselect(); };
+  document.getElementById('expBtn').onclick=preselect;
+  document.getElementById('colBtn').onclick=closeAi;
+  document.querySelectorAll('.map .h,.map .add').forEach(function(b){ b.onclick=preselect; });
+  document.querySelectorAll('.sg').forEach(function(b){ b.onclick=function(){ if(b.dataset.q.indexOf('fields')>-1) preselect(); else { setHint(null); say(b.dataset.q, b.dataset.q.indexOf('revenue')>-1 ? 'Map <b>lifecycle_value</b> as the conversion value. Google can then bid for the leads worth the most, not just the most leads.' : 'Turn on <b>Pre-select fields</b> and a preview of the data appears right here. Then run <b>Test upload</b> to check it with Google before you save.', function(){ setTimeout(function(){ setHint('Let Funnel AI map the fields','Pre-select fields',preselect); },400); }); } }; });
+  document.getElementById('ask').onsubmit=function(e){ e.preventDefault(); var q=document.getElementById('q'); if(!q.value.trim()) return; var v=q.value; q.value=''; if(!app.classList.contains('is-pv')){ say(v.replace(/</g,'&lt;'),'Happy to help. A good first step is to let me map the fields for you.',function(){ setHint('Let Funnel AI map the fields','Pre-select fields',preselect); }); } else say(v.replace(/</g,'&lt;'),'Looks good. Run <b>Test upload</b> to check the data with Google before saving the signal.'); };
+  document.querySelectorAll('#win .chip').forEach(function(c){ c.onclick=function(){ document.querySelectorAll('#win .chip').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); }; });
+  document.querySelectorAll('.trig .tg,.adv .row .tg').forEach(function(t){ t.onclick=function(e){ e.preventDefault(); t.classList.toggle('on'); }; });
+  hintB.onclick=openAi;
+})();
+</script>
+</body>
+</html>

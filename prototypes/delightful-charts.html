@@ -47,10 +47,6 @@
 .st-common{background:var(--surface)}
 .st-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:8px}
 .st-three div{border:1px solid var(--line); border-radius:16px; padding:20px; background:var(--bg)} .st-three b{display:block; font:650 19px var(--f-display); margin-bottom:8px; color:var(--heading)} .st-three p{color:var(--muted); line-height:1.55}
-.st-reef{position:relative; overflow:hidden; background:radial-gradient(900px 500px at 80% 0%, color-mix(in srgb, var(--d1) 22%, transparent), transparent 70%), var(--bg)}
-.st-reef h2{font-size:clamp(44px,7vw,100px); letter-spacing:-.04em; margin:16px 0 20px}
-.st-reef .lede{margin-bottom:34px}
-.st-reef .st-three div{background:var(--surface)}
 .st-next{display:inline-flex; align-items:center; gap:12px; margin-top:40px; padding:16px 26px; border-radius:999px; background:var(--accent); color:var(--on-accent); font:650 18px var(--f-display); text-decoration:none; transition:transform .25s var(--ease-out), box-shadow .25s}
 .st-next:hover, .st-next:focus-visible{transform:translateY(-2px); box-shadow:0 16px 40px -18px var(--accent)}
 .st-next span{transition:transform .25s var(--ease-out)} .st-next:hover span{transform:translateX(4px)}
@@ -1029,10 +1025,10 @@ tr.hl td{background:color-mix(in srgb, var(--d3) 12%, transparent) !important; b
 .pgvt tr.vsec td span{color:var(--muted); font-size:12px; margin-left:6px}
 
 /* v20: file switcher */
-nav.top .files{display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:10px; margin-left:4px}
-nav.top .files a, nav.top .files span{font-size:12.5px; padding:4px 10px; border-radius:7px; color:var(--muted); text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; gap:4px}
+nav.top .files{display:flex; gap:4px; margin-left:4px}
+nav.top .files a, nav.top .files span{font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; padding:8px 12px; border-radius:8px; color:var(--muted); text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; gap:4px}
 nav.top .files a:hover{color:var(--fg); background:var(--raised)}
-nav.top .files span[aria-current]{background:var(--raised); color:var(--heading); font-weight:600}
+nav.top .files span[aria-current]{color:var(--heading)}
 nav.top .files .lk{opacity:.7}
 @media (max-width:820px){nav.top .files{display:none}}
 body.is-locked main{min-height:70vh}
@@ -1830,7 +1826,7 @@ button.pgkebab{cursor:pointer}
     <p class="lede">Data visualization tools teach us how to draw a chart. The ideas that changed how I think about charts came from everywhere else data is shown: newsrooms, artists and the apps people open every day. None of them start from the chart. They start from the goal of the person reading it.</p>
     <div class="st-ticker" aria-hidden="true"><div><span>Newsrooms</span><span>Data artists</span><span>Wire services</span><span>Music</span><span>Fitness</span><span>Finance</span><span>Newsrooms</span><span>Data artists</span><span>Wire services</span><span>Music</span><span>Fitness</span><span>Finance</span></div></div>
     <nav class="st-toc" aria-label="Stories">
-      <button data-go="st-1"><b>1</b>Guess first</button><button data-go="st-2"><b>2</b>Keep it still</button><button data-go="st-3"><b>3</b>Make it human</button><button data-go="st-4"><b>4</b>Say it on the chart</button><button data-go="st-5"><b>5</b>Make it yours</button><button data-go="st-6"><b>6</b>Make the goal glanceable</button><button data-go="st-reef"><b>→</b>Why Reef</button>
+      <button data-go="st-1"><b>1</b>Guess first</button><button data-go="st-2"><b>2</b>Keep it still</button><button data-go="st-3"><b>3</b>Make it human</button><button data-go="st-4"><b>4</b>Say it on the chart</button><button data-go="st-5"><b>5</b>Make it yours</button><button data-go="st-6"><b>6</b>Make the goal glanceable</button>
     </nav>
   </div></header>
 
@@ -1912,17 +1908,6 @@ button.pgkebab{cursor:pointer}
     </div>
   </div></section>
 
-  <section class="st-reef" id="st-reef"><div class="wrap">
-    <div class="eyebrow">And this is why it matters even more for Reef</div>
-    <h2>Reef is where we can prove it.</h2>
-    <p class="lede">The Reef team is already creating a lot of impact with the dashboards people rely on. Charts that tell the story, ask before they tell and feel good to use can make that experience more enjoyable, and an enjoyable experience is one people use more.</p>
-    <div class="st-three">
-      <div><b>Impact</b><p>Reef dashboards already shape decisions. Clearer stories make each one land faster.</p></div>
-      <div><b>Usage</b><p>When data is enjoyable to read, people return to it. That is how usage grows.</p></div>
-      <div><b>By example</b><p>Reef can be the birth of this: the place where we redefine how data visualization is done in our product, by showing it.</p></div>
-    </div>
-    <a class="st-next" href="#delight">Continue to Delight <span aria-hidden="true">→</span></a>
-  </div></section>
 
   <section style="padding-top:clamp(40px,6vw,72px)"><div class="wrap">
     <div class="sec-head"><div class="eyebrow">The full library</div><h2>Every reference, and the one move worth borrowing.</h2></div>
@@ -2943,7 +2928,7 @@ const GRAPH=['#5da8e6','#4bbbbb','#e7a75c','#7358dd','#e6785c','#c45ce6','#993d7
   root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.go); if(t) t.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});}));
   /* reveal each chapter as it scrolls in */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}}),{threshold:.18});
-  root.querySelectorAll('.st-copy,.st-stage,.st-common .sec-head,.st-three>div,.st-reef h2,.st-reef .lede').forEach(x=>{x.classList.add('st-rev'); io.observe(x);});
+  root.querySelectorAll('.st-copy,.st-stage,.st-common .sec-head,.st-three>div').forEach(x=>{x.classList.add('st-rev'); io.observe(x);});
 
   /* 1 · The New York Times: draw your guess, then reveal */
   (function(){const svg=$('d1'); if(!svg) return; const W=600,H=300,pad={l:46,r:18,t:16,b:30}, M=['J','F','M','A','M','J','J','A','S','O','N','D'];
