@@ -489,7 +489,7 @@
     var hero = '<h1 class="hero-h">' + esc(H.headline || 'I design delightful products.') + '</h1>';
     var cards = S.caseStudies.map(function (c) {
       return '<article class="card"><a class="fig" href="case-study.html?p=' + c.slug + '" tabindex="-1" aria-hidden="true">' + frame('bold') + media(c.thumb) +
-        '</a>' +
+        '<span class="lock">' + I.lock + 'Locked</span></a>' +
         '<h3><a href="case-study.html?p=' + c.slug + '">' + esc(c.line) + '</a></h3>' + tags(c.tags) +
         '<a class="btn marker" href="case-study.html?p=' + c.slug + '">Check it out ' + I.arrow + '</a></article>';
     }).join('');
@@ -608,7 +608,7 @@
       });
       drawOnScroll();
     }
-    render();
+    if (unlocked()) render(); else gate(main, function () { locked = false; render(); window.scrollTo(0, 0); });
   }
 
   function project(main) {

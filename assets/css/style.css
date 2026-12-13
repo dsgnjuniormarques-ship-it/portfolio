@@ -610,3 +610,4 @@ body{font-family:var(--sans)}
 .band .card:first-child h3{font-size:clamp(28px,3vw,42px)}
 .band .card:first-child .fig img{aspect-ratio:2/1;object-fit:cover;object-position:center}
 .band .card:first-child .fig img{aspect-ratio:2/1!important}.band .card .fig img{aspect-ratio:16/10!important}
+.lock{font-family:var(--hand);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 10px}
