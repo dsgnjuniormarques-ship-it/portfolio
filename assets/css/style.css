@@ -611,3 +611,10 @@ body{font-family:var(--sans)}
 .band .card:first-child .fig img{aspect-ratio:2/1;object-fit:cover;object-position:center}
 .band .card:first-child .fig img{aspect-ratio:2/1!important}.band .card .fig img{aspect-ratio:16/10!important}
 .lock{font-family:var(--hand);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 10px}
+/* compact header, text nav */
+.site-header .bar{padding:10px var(--gutter)}
+.brand{font-size:18px}
+.nav{gap:4px}
+.navbox{border:0;min-height:36px;padding:6px 12px;border-radius:6px;font-size:12px;color:var(--ink-2);background:none}
+.navbox:hover{background:none;color:var(--ink)}
+.navbox[aria-current]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}

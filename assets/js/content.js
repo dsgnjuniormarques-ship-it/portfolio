@@ -381,7 +381,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "froot-loops", group: "University", category: "Marketing", thumb: "images/sq/frootloops/poster.webp", name: "Froot Loops", company: "Photography course",
+      slug: "froot-loops", group: "Marketing & communication", category: "Marketing", thumb: "images/sq/frootloops/poster.webp", name: "Froot Loops", company: "Photography course",
       description: "The brief: set up a breakfast table, shoot it and build a campaign from the pictures. We shot the photos as a team, and my creative partner and I took on the visual design and the copy. A cereal that's all about color deserved an explosion of it. \"How about starting your day with more color?\" Honestly, one of the most fun projects I've ever done.",
       tags: ["Photography", "Art direction", "Copywriting"],
       images: [
@@ -391,7 +391,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "pringles", group: "University", category: "Packaging", name: "Pringles, 1920s edition", company: "Packaging design course",
+      slug: "pringles", group: "Marketing & communication", category: "Packaging", name: "Pringles, 1920s edition", company: "Packaging design course",
       description: "What if Pringles had launched in the 1920s? An Art Deco take on the can, the label and the lid, with an aged texture and a mustache that fits right in.",
       tags: ["Packaging", "Illustration"],
       images: [
@@ -401,7 +401,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "la-boca", group: "University", category: "Marketing", thumb: "images/sq/laboca/tango.webp", name: "La Boca", company: "Agex, our university agency",
+      slug: "la-boca", group: "Marketing & communication", category: "Marketing", thumb: "images/sq/laboca/tango.webp", name: "La Boca", company: "Agex, our university agency",
       description: "At university, our agency Agex worked with real clients. La Boca, an Argentinian restaurant, wanted digital marketing and branding inside the restaurant that made the most of being Argentinian. The concept: bring customers closer to Argentina, so they learn about its culture and feel immersed in it, from tango and Buenos Aires to bife de chorizo and dulce de leche.",
       tags: ["Branding", "Social", "Real client"],
       images: [
