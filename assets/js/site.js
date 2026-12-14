@@ -663,16 +663,17 @@
   function about(main) {
     var A = S.about;
     main.innerHTML =
-      '<div class="about-top">' +
-
-        '<figure class="fig portrait">' + frame('bold') +
-          (A.photo && !A.video ? '<img class="media" src="' + esc(A.photo) + '" alt="Evaldo Marques">' : A.video ? '<video class="media" src="' + esc(A.video) + '"' + (A.videoPoster ? ' poster="' + esc(A.videoPoster) + '"' : '') + ' autoplay muted loop playsinline></video>' : '<div class="ph">Video · me, looking at the camera</div>') +
-        '</figure>' +
-        '<section class="why"><span class="lbl">Why I design</span><p class="body">' + esc(A.why) + '</p>' +
-          '<span class="lbl" style="margin-top:22px">' + esc(A.howTitle) + '</span>' + A.how.map(function (t) { return '<p class="body">' + esc(t) + '</p>'; }).join('') + '</section>' +
-      '</div>' +
-      people(S.home);
-    initPeople(main);
+      '<section class="ab">' +
+        '<figure class="ab-photo"><img src="' + esc(A.photoFull || A.photo) + '" alt="Evaldo Marques on a cobbled street in Stockholm" loading="eager">' +
+          '<figcaption><b>Evaldo Marques</b><span>Product designer \u00b7 Stockholm</span></figcaption></figure>' +
+        '<div class="ab-text">' +
+          '<p class="ab-eye">About</p><h1 class="ab-h">' + esc(A.headline || "Hi, I'm Evaldo.") + '</h1>' +
+          '<div class="ab-block"><span class="ab-lbl">Why I design</span><p class="ab-lead">' + esc(A.why) + '</p></div>' +
+          '<div class="ab-block"><span class="ab-lbl">' + esc(A.howTitle) + '</span>' + A.how.map(function (t) { return '<p class="ab-p">' + esc(t) + '</p>'; }).join('') + '</div>' +
+          '<div class="ab-links"><a href="' + esc(S.cv || 'cv/Evaldo-Marques-CV.pdf') + '" target="_blank" rel="noopener">Download CV ' + ARROW_R + '</a><a href="index.html#work">See the work ' + ARROW_R + '</a></div>' +
+        '</div>' +
+      '</section>' +
+      '<div class="ab-q"><h2 class="ab-qh">' + esc(S.home.peopleTitle || 'People that love working with me') + '</h2>' + quotesStrip() + '</div>';
   }
 
   /* ---------- boot ---------- */
@@ -690,7 +691,7 @@
     var io = reveal.io || (reveal.io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); reveal.io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }));
-    root.querySelectorAll('.band .card,.qs-card,.fp-imgs .fig,.pcard,.qcard,.sec-title,.pbar-title,.qh,.row,.snip,.window,.tradeoff,.learned,.pull,.stat').forEach(function (el, k) {
+    root.querySelectorAll('.ab-photo,.ab-block,.ab-qh,.band .card,.qs-card,.fp-imgs .fig,.pcard,.qcard,.sec-title,.pbar-title,.qh,.row,.snip,.window,.tradeoff,.learned,.pull,.stat').forEach(function (el, k) {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv'); el.style.transitionDelay = (el.matches('.qs-card,.stat,.snip') ? (k % 4) * 70 : 0) + 'ms'; io.observe(el);
     });
