@@ -1891,12 +1891,11 @@ window.PGAPI=(function(){var D={"P": {"mode": "light", "view": "list", "single":
   /* open straight to the taxonomy */
   var open=function(){var b=document.querySelector('button[data-s="taxonomy"]'); if(b) b.click();};
   /* sections 6, 7 and 8 are left out of this export: removed whenever the taxonomy is drawn */
-  var DROP=/^\s*(6|7|8)\s*·/;
-  var prune=function(){var r=document.getElementById('taxRoot'); if(!r) return; Array.prototype.slice.call(r.children).forEach(function(k){var e=k.querySelector('.eyebrow'); if(e&&DROP.test(e.textContent)) k.remove();});};
+  var DROP=/^\s*(4|6|7|8)\s*·/;
+  var prune=function(){var r=document.getElementById('taxRoot'); if(!r) return; Array.prototype.slice.call(r.children).forEach(function(k){var e=k.querySelector('.eyebrow'); if(e&&DROP.test(e.textContent)) k.remove(); else if(e&&/^\s*5\s*·/.test(e.textContent)) e.textContent=e.textContent.replace(/5/,'4');});};
   var place=function(){var tp=document.getElementById('tab-play'), h=document.querySelector('.tx-export-head'); if(tp&&h&&tp.firstElementChild!==h) tp.insertBefore(h,tp.firstElementChild);};
   var start=function(){open(); place(); prune(); var r=document.getElementById('taxRoot'); if(r) new MutationObserver(prune).observe(r,{childList:true});};
   if(document.readyState==='complete') start(); else addEventListener('load',start);
 })();
 </script>
-</body></html>
 </body></html>

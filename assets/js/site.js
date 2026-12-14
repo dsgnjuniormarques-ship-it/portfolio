@@ -510,6 +510,25 @@
     initQuests(main);
   }
 
+  function embed(pr) {
+    return '<div class="proto-box" style="aspect-ratio:' + (pr.w || 1440) + '/' + (pr.h || 900) + '"><iframe src="' + esc(pr.src) + '" title="' + esc(pr.label || 'Interactive example') + '" loading="lazy" width="' + (pr.w || 1440) + '" height="' + (pr.h || 900) + '"></iframe></div>';
+  }
+  function windowEmbed(pr) {
+    return '<section class="window"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">' + esc(pr.label || '') + '</span>' +
+      '<a class="win-open" href="' + esc(pr.src) + '" target="_blank" rel="noopener">Open full screen ' + ARROW_R + '</a></div>' +
+      '<div class="win-box" data-minw="' + (pr.minW || 1200) + '"><iframe src="' + esc(pr.src) + '" title="' + esc(pr.label || 'Prototype') + '" loading="lazy"></iframe></div></section>';
+  }
+  function fitWindows(root) {
+    root.querySelectorAll('.win-box').forEach(function (box) {
+      var f = box.querySelector('iframe'), minW = +box.getAttribute('data-minw');
+      function fit() {
+        var W = box.clientWidth, H = box.clientHeight, lw = Math.max(W, minW), k = W / lw;
+        f.style.width = lw + 'px'; f.style.height = (H / k) + 'px'; f.style.transform = 'scale(' + k + ')';
+      }
+      fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
+    });
+  }
+
   function caseStudy(main) {
     var list = S.caseStudies;
     var idx = Math.max(0, list.findIndex(function (c) { return c.slug === param('p'); }));
@@ -560,11 +579,15 @@
           paras(s.after) + '</div>';
         if (s.prototype) {
           var pr = s.prototype;
-          return '<section class="row stack">' + text +
-            '<div class="proto">' +
-              '<div class="proto-box" style="aspect-ratio:' + (pr.w || 1440) + '/' + (pr.h || 900) + '"><iframe src="' + esc(pr.src) + '" title="' + esc(pr.label || 'Prototype') + '" loading="lazy" width="' + (pr.w || 1440) + '" height="' + (pr.h || 900) + '"></iframe></div>' +
+          if (pr.full) return '<section class="row stack">' + text + '</section>' + windowEmbed(pr);
+          return '<section class="row stack">' + text + '<div class="proto">' + embed(pr) +
             '<div class="car-bar"><p class="car-cap">' + E(pr.label || '') + '</p><a class="btn marker" href="' + esc(pr.src) + '" target="_blank" rel="noopener">Open full screen ' + I.arrow + '</a></div></div>' +
           '</section>';
+        }
+        if (s.snippets) {
+          return '<section class="row stack">' + text + '<div class="snips">' + s.snippets.map(function (sn) {
+            return '<figure class="snip"><div class="snip-stage"><div class="snip-in" style="max-width:' + (sn.w || 1040) + 'px">' + embed(sn) + '</div></div><figcaption>' + E(sn.label || '') + '</figcaption></figure>';
+          }).join('') + '</div></section>';
         }
         if (s.carousel) {
           s.carousel.ratio = s.carouselRatio;
@@ -584,7 +607,7 @@
             '<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl">Outcomes</span><ul class="ol">' + c.outcomes.map(function (o) { return '<li>' + E(o) + '</li>'; }).join('') + '</ul>' + unlockBar() + '</div>' +
           '</div>' +
         '</div></div>' +
-        c.heroImages.map(function (im) { return '<div class="car' + (im.narrow ? ' car-narrow' : '') + '">' + fig(im, 'wide') + '<div class="car-bar"><p class="car-cap">' + E(im.label || '') + '</p></div></div>'; }).join('') :
+        c.heroImages.map(function (im) { return '<div class="car' + (im.narrow ? ' car-narrow' : '') + '">' + (im.embed ? '<div class="snip hero-snip"><div class="snip-stage"><div class="snip-in" style="max-width:' + (im.embed.w || 640) + 'px">' + embed(im.embed) + '</div></div></div>' : fig(im, 'wide')) + '<div class="car-bar"><p class="car-cap">' + E(im.label || '') + '</p></div></div>'; }).join('') :
         '<div class="row top">' +
           '<div class="col-text" style="gap:28px">' + tags(c.context) +
             '<h1 class="cs-title">' + E(c.title) + '<small>' + E(c.subtitle) + '</small></h1>' +
@@ -600,6 +623,7 @@
         '<section class="learned"><span class="lbl">What I learned</span><p>' + E(c.learned) + '</p></section>' +
         prevNext('case-study.html', list, idx);
       initCarousels(main);
+      fitWindows(main);
       wireBar();
       main.querySelectorAll('.proto-box').forEach(function (box) {
         var f = box.querySelector('iframe'), w = +f.getAttribute('width');
@@ -657,4 +681,18 @@
   ({ home: home, case: caseStudy, project: project, about: about }[page] || home)(main);
   drawOnScroll();
   lightbox();
+  reveal(main);
+  if (window.MutationObserver) new MutationObserver(function () { reveal(main); }).observe(main, { childList: true });
+
+  /* ---------- gentle reveal on scroll ---------- */
+  function reveal(root) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = reveal.io || (reveal.io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); reveal.io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }));
+    root.querySelectorAll('.band .card,.qs-card,.fp-imgs .fig,.pcard,.qcard,.sec-title,.pbar-title,.qh,.row,.snip,.window,.tradeoff,.learned,.pull,.stat').forEach(function (el, k) {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv'); el.style.transitionDelay = (el.matches('.qs-card,.stat,.snip') ? (k % 4) * 70 : 0) + 'ms'; io.observe(el);
+    });
+  }
 })();

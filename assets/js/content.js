@@ -36,7 +36,7 @@ window.SITE = {
     ],
     heroHoldSeconds: 8,       // how long each one stays before the next is written
     headline: "Designing delightful experiences.",
-    intro: "Hello, I'm Evaldo, a product designer from Brazil, based in Stockholm. I've always been obsessed with excellence: designing the best I possibly could with whatever I had, whether that was a tight deadline, a small team or a brand made of circles and squares. For 12 years, mostly in startups and scale-ups, that has meant products clear enough to trust and crafted enough to enjoy.",
+    intro: "Hello, I'm Evaldo, a Brazilian designer based in Stockholm. I've been working with design for 12 years, mostly in startups and scale-ups. What I do best is turn complex, technical products into experiences that feel simple and delightful, with a craft my colleagues call \u201cfirst draft excellence\u201d.",
     featuredTitle: "Case studies",
     featuredArt: "",          // e.g. "images/lettering/featured-work.svg"
     otherTitle: "Projects",
@@ -87,7 +87,7 @@ window.SITE = {
           text: "Other tools give you the result. A delightful chart helps you understand it: it tells you what you're looking at, lets you poke at it and shows you how it got there. That's the difference I wanted people to feel, and a reason to choose the product. Delight isn't decoration here. It's how the product earns trust." },
         { type: "decision", heading: "Explore the vision",
           text: "Click around. Every chart responds to touch, all with example data.",
-          prototype: { src: "prototypes/delightful-charts.html", label: "The Delightful Charts vision: an interactive prototype", w: 1440, h: 900 } },
+          prototype: { src: "prototypes/delightful-charts.html", label: "Delightful charts \u00b7 the vision", full: true } },
         { type: "decision", heading: "Three signature moments",
           text: ["I defined three behaviors that make a chart feel like Funnel, used everywhere. The headline number is the tooltip: drag across a line and the big number follows your finger, so no hover box covers the data. Same data, new shape: when a view changes, every mark travels to its new place, so people never lose track. And the table is always one click away, in sync with the chart.",
                  "Every chart type then gets one signature interaction of its own, from sorting bars with a click to scrubbing a scorecard's sparkline."],
@@ -95,7 +95,7 @@ window.SITE = {
         { type: "decision", heading: "One frame for every widget",
           text: ["Delight doesn't scale if every chart is designed one by one. So I designed a widget taxonomy: one frame that every Funnel widget shares, whether it's built by a person, picked from a menu or written by AI. It defines every element a widget can have, from the title and insight to the big number, legend, data table, source and freshness.",
                  "Each zone stays in the same place at every size, and each widget type simply switches zones on or off. That makes the system scalable: it accounts for every use case we have, from scorecards and line charts to creatives and custom AI blocks, without ever losing the Funnel identity."],
-          prototype: { src: "prototypes/widget-taxonomy.html", label: "The widget taxonomy: pick a size or a widget type and watch the same frame adapt", w: 1440, h: 900 } },
+          prototype: { src: "prototypes/widget-taxonomy.html", label: "Delightful charts \u00b7 widget taxonomy", full: true } },
         { type: "decision", heading: "Motion with meaning",
           text: "Motion only helps if it's consistent. I designed a small motion grammar, a few timings used everywhere: fast for touch, slower for meaning. It ships as tokens next to color and type, so engineers and AI agents use the same rules." },
         { type: "decision", heading: "Let AI write the block, keep the chart real",
@@ -103,7 +103,7 @@ window.SITE = {
                  "People can always build the chart they want. When a choice works against reading the data, we say so once, build it anyway, and keep our recommendation one click away."] }
       ],
       tradeoff: "This is a vision, not a shipped feature. Building all of it at once would take far more than our team, so the vision gives us a direction to grow into, one chart and one interaction at a time.",
-      learned: "Delight is how data earns attention. When a chart responds to you, you trust it more and understand it faster."
+      learned: "To make big changes happen, you need to start small. The first rollout was with our internal data team. They got extremely excited and put it to use right away. The development team was more conservative, but the hype the data team created is what got us prioritizing the work to make the dashboards experience more delightful."
     },
     {
       slug: "activate",
@@ -124,7 +124,7 @@ window.SITE = {
         "Featured in a YouTube video, later cut into ads for LinkedIn, Facebook and Instagram"
       ],
       heroImages: [
-        { src: "images/activate/nav.webp", label: "Activate in Funnel's navigation: signals, enhanced signals, audiences, customer journeys, data quality and coverage", ratio: "1/1", narrow: true },
+        { embed: { src: "prototypes/activate/nav.html", w: 640, h: 640, label: "Activate in Funnel's navigation" }, label: "Activate in Funnel's navigation: hover each offering to see what it does", narrow: true },
         { src: "images/activate/sketch.webp", label: "Early exploration: the same screen as a sketch, questions and all", ratio: "2000/914" }
       ],
       stats: [
@@ -158,7 +158,11 @@ window.SITE = {
         { type: "decision", heading: "Design the vision, ship the slice",
           text: ["From the workshop, I designed the vision for Activate: every offering in one place, from signals and audiences to customer journeys and data quality, with AI built into the flow instead of sitting beside it. Funnel AI opens next to the signal you're creating and already knows the context. Even a technical setup should feel calm and guided.",
                  "What we released was a slimmed-down version. It kept the same design for the core elements but left AI out. Building it would have needed the whole company behind it, and it wasn't a company priority yet."],
-          prototype: { src: "prototypes/activate-signal.html", label: "Creating a signal with Funnel AI in context: click Ask Funnel AI, then Pre-select fields", w: 1440, h: 818 } },
+          snippets: [
+            { src: "prototypes/activate/ai.html", w: 760, h: 600, label: "Funnel AI opens with the context of the signal, and maps the fields for you. Pick a suggestion." },
+            { src: "prototypes/activate/settings.html", w: 760, h: 440, label: "Advanced settings stay calm: recommended by default, every choice explained in plain words." },
+            { src: "prototypes/activate/preview.html", w: 1040, h: 500, label: "Pre-select fields fills the mapping and shows exactly what will be sent, row by row." }
+          ] },
         { type: "decision", heading: "Design for the parts we didn't own",
           text: "Each of the 7 ad platforms has its own rules, and part of the job, tracking, happens outside Funnel. We couldn't build all of it. So I removed every bit of friction I could inside the product, and designed the knowledge around it: help articles for every step of a conversion upload, and sales materials that let customer-facing teams explain Activate with confidence.",
           carouselRatio: "16/10",

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate · Funnel AI in context</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.stage{width:760px;height:600px;position:relative;display:grid;place-items:center}
+.aip{width:600px;height:520px;display:flex;flex-direction:column;padding:16px 16px 14px;background:linear-gradient(160deg,#fff 0%,#FBFBFD 55%,#F5F7FC 100%);overflow:hidden}
+.top{display:flex;align-items:center;padding:4px 6px}
+.ctx{font-size:14px;color:var(--ink2);display:flex;gap:4px;align-items:center}
+.ctx b{color:var(--ink)}
+.ctx .ic{width:12px;height:12px}
+.top .w{margin-left:auto;display:flex;gap:14px;color:var(--ink2)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:10px 6px;min-height:0;overflow:hidden}
+.empty{margin:auto 0 8px;padding:0 4px}
+.empty h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.empty p{font-size:13px;color:var(--ink2);margin-top:4px}
+.sugg{display:flex;gap:10px;margin-right:-16px;transition:opacity .3s,max-height .45s var(--ease),margin .45s var(--ease);max-height:200px}
+.sugg.gone{opacity:0;max-height:0;pointer-events:none;margin-top:-10px}
+.sg{flex:0 0 184px;border-radius:8px;padding:14px 12px;text-align:left;font-size:12.5px;line-height:1.45;color:var(--ink2);transition:transform .25s var(--ease),box-shadow .25s}
+.sg b{display:block;color:var(--ink);margin-bottom:8px}
+.sg:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px rgba(30,40,60,.25)}
+.sg:nth-child(1){background:linear-gradient(140deg,#E3F3EA,#EEF3F8)}
+.sg:nth-child(2){background:linear-gradient(140deg,#E6EEF5,#EEF0F8)}
+.sg:nth-child(3){background:linear-gradient(140deg,#E4EAF7,#EDE9F8)}
+.input{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.input:focus-within{border-color:#B9C7EA;box-shadow:0 0 0 3px #EEF3FB}
+.input .plus{color:var(--blue);width:14px;height:14px}
+.input input{flex:1;border:0;outline:0;font:inherit;color:var(--ink);background:none}
+.send{width:26px;height:26px;border-radius:50%;background:#1E1E1E;color:#fff;display:grid;place-items:center}
+.send .ic{width:13px;height:13px}
+.legal{font-size:8.5px;color:var(--ink2);text-align:center;margin-top:12px;line-height:1.5}
+.bub{align-self:flex-end;background:#F0F1F3;border-radius:12px 12px 3px 12px;padding:8px 12px;font-size:12.5px;max-width:80%;animation:pop .35s var(--ease)}
+.ans{font-size:12.5px;line-height:1.55;max-width:94%;animation:pop .4s var(--ease)}
+.who{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);margin-bottom:4px}
+.who .ic{width:12px;height:12px;color:var(--blue)}
+.who.think .ic{animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.maps{display:grid;gap:6px;margin:10px 0 4px}
+.m{display:grid;grid-template-columns:130px 18px 1fr;align-items:center;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 10px;animation:pop .4s var(--ease) both}
+.m code{font:500 11.5px 'IBM Plex Mono',monospace;display:flex;gap:6px;align-items:center}
+.m .hs{width:12px;height:12px}
+.m .ar{color:var(--mute)}
+.apply{margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:#1E1E1E;color:#fff;border-radius:6px;padding:7px 11px;font-size:12px;animation:pop .4s var(--ease) both;transition:background .25s}
+.apply.done{background:#E7F2EC;color:#0B4D3B}
+.apply .ic{width:12px;height:12px}
+.caret{display:inline-block;width:6px;height:13px;background:var(--blue);vertical-align:-2px;margin-left:2px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="spark" viewBox="0 0 16 16"><path d="M7 1.5l1.2 3.3L11.5 6 8.2 7.2 7 10.5 5.8 7.2 2.5 6l3.3-1.2zM12.5 9.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="hs" viewBox="0 0 16 16"><circle cx="10" cy="9.5" r="2.6" fill="none" stroke="#FF7A59" stroke-width="1.6"/><path d="M10 6.9V3.5M3 3.5l4.8 4.2M3.8 14l4.1-3" stroke="#FF7A59" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="3" r="1.3" fill="#FF7A59"/><circle cx="2.6" cy="3" r="1.3" fill="#FF7A59"/></symbol>
+</svg>
+<div class="stage">
+  <div class="aip panel">
+    <div class="top">
+      <span class="ctx">Context: <b>Activate · Google Ads signal</b><svg class="ic" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span>
+      <div class="w"><svg class="ic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M6 3v10"/></svg><svg class="ic" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></div>
+    </div>
+    <div class="msgs" id="msgs"><div class="empty" id="empty"><h2>How can I help with this signal?</h2><p>I can see your Google Ads account, the conversion action and your HubSpot fields.</p></div></div>
+    <div class="sugg" id="sugg">
+      <button class="sg" data-k="0"><b>Field mapping strategy</b>Map email and phone next to the click ID. More identifiers, more matches.</button>
+      <button class="sg" data-k="1"><b>Scaling &amp; Optimization</b>Send a conversion value so bidding learns what a lead is worth.</button>
+      <button class="sg" data-k="2"><b>Data Preview &amp; Validation</b>See exactly what gets sent, and test it before going live.</button>
+    </div>
+    <form class="input" id="ask"><svg class="plus ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg><input id="q" placeholder="Ask Funnel AI" autocomplete="off" aria-label="Ask Funnel AI"><button class="send" aria-label="Send"><svg class="ic" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></form>
+    <p class="legal">Your data chats are private and visible only to you. Funnel can make mistakes.</p>
+  </div>
+</div>
+<p class="hint" id="hint"><i></i>Pick a suggestion</p>
+<button class="reset" id="reset">Start over</button>
+<script>
+(function(){
+  var msgs=document.getElementById('msgs'),sugg=document.getElementById('sugg'),hint=document.getElementById('hint'),reset=document.getElementById('reset'),busy=false;
+  var MAP='<div class="maps">'+[['gclid','User identifier'],['email','User identifier'],['phone_number','User identifier'],['lifecycle_value','Conversion value']].map(function(m,i){
+    return '<div class="m" style="animation-delay:'+(i*110)+'ms"><code><svg class="hs" viewBox="0 0 16 16"><use href="#hs"/></svg>'+m[0]+'</code><span class="ar">→</span><span>'+m[1]+'</span></div>';}).join('')+'</div><button class="apply" style="animation-delay:480ms" id="apply"><svg class="ic" viewBox="0 0 16 16"><use href="#spark"/></svg>Apply to field mapping</button>';
+  var A=[
+    ['Which fields should I map for the best match rate?','I found 4 fields in HubSpot that fit this signal. Three identifiers give Google more ways to match each lead.',MAP],
+    ['How do I help Google optimize for revenue?','Map <b>lifecycle_value</b> as the conversion value. Then Google bids for the leads worth the most, not just the most leads.',''],
+    ['How can I check the data before the first upload?','Turn on <b>Pre-select fields</b> and a preview of every row appears in the setup. Then run <b>Test upload</b> to check it with Google before you save.','']
+  ];
+  function type(el,html,done){
+    var words=html.split(/(\s+)/),i=0; el.innerHTML='<span class="caret"></span>';
+    (function step(){ i+=2; el.innerHTML=words.slice(0,i).join('')+(i<words.length?'<span class="caret"></span>':''); if(i<words.length) setTimeout(step,28); else done&&done(); })();
+  }
+  function ask(q,k){
+    if(busy) return; busy=true;
+    var e=document.getElementById('empty'); if(e) e.remove();
+    sugg.classList.add('gone'); hint.classList.add('gone');
+    msgs.insertAdjacentHTML('beforeend','<div class="bub">'+q+'</div>');
+    var a=document.createElement('div'); a.className='ans'; a.innerHTML='<div class="who think"><svg class="ic" viewBox="0 0 16 16"><use href="#spark"/></svg>Reading your setup…</div><div class="tx"></div><div class="ex"></div>';
+    msgs.appendChild(a);
+    setTimeout(function(){
+      var w=a.querySelector('.who'); w.classList.remove('think'); w.lastChild.textContent='Funnel AI';
+      type(a.querySelector('.tx'),A[k][1],function(){
+        a.querySelector('.ex').innerHTML=A[k][2];
+        var ap=document.getElementById('apply'); if(ap) ap.onclick=function(){ ap.classList.add('done'); ap.innerHTML='<svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Applied: 4 fields mapped'; };
+        busy=false; reset.classList.add('on');
+      });
+    },900);
+  }
+  document.querySelectorAll('.sg').forEach(function(b){ b.onclick=function(){ var k=+b.dataset.k; ask(A[k][0],k); }; });
+  document.getElementById('ask').onsubmit=function(e){ e.preventDefault(); var q=document.getElementById('q'),v=q.value.trim(); if(!v) return; q.value=''; ask(v.replace(/</g,'&lt;'),0); };
+  reset.onclick=function(){ if(busy) return; msgs.innerHTML='<div class="empty" id="empty"><h2>How can I help with this signal?</h2><p>I can see your Google Ads account, the conversion action and your HubSpot fields.</p></div>'; sugg.classList.remove('gone'); hint.classList.remove('gone'); reset.classList.remove('on'); };
+})();
+</script>
+</body></html>

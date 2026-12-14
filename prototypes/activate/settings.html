@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate · Advanced settings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.stage{width:760px;height:440px;position:relative;display:grid;place-items:center}
+.sec{width:600px;padding:20px 22px 22px}
+.sub-l{font-size:12px;color:var(--ink2);margin-top:22px;display:flex;gap:5px;align-items:center}
+.sub-l .ic{width:11px;height:11px}
+.lock{transition:opacity .35s,filter .35s}
+.lock.off{opacity:.45;pointer-events:none;filter:grayscale(1)}
+.chips{display:flex;gap:6px;margin-top:9px;position:relative;width:max-content}
+.chip{position:relative;z-index:1;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink2);transition:color .25s,border-color .25s}
+.chip.on{color:var(--ink);border-color:transparent}
+.pill{position:absolute;z-index:0;top:0;height:100%;border-radius:999px;background:var(--chip);border:1px solid #9DB3D8;transition:left .4s var(--ease),width .4s var(--ease)}
+.custom{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px;color:var(--ink2);overflow:hidden;max-width:0;opacity:0;transition:max-width .45s var(--ease),opacity .3s;vertical-align:middle;white-space:nowrap}
+.custom.on{max-width:160px;opacity:1}
+.custom input{width:46px;border:1px solid var(--line);border-radius:4px;padding:3px 6px;font:inherit;color:var(--ink);outline:none}
+.custom input:focus{border-color:#9DB3D8;box-shadow:0 0 0 3px var(--chip)}
+.trig{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.trig .new{color:var(--mute)}
+.note{margin-top:20px;font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:#F7F8F7;border-radius:6px;padding:10px 12px;line-height:1.5;min-height:56px}
+.note .ic{width:14px;height:14px;flex:none;margin-top:2px;color:var(--blue)}
+.note span{animation:pop .35s var(--ease)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5v.1"/></symbol></svg>
+<div class="stage">
+  <section class="sec panel">
+    <div class="row"><span class="lbl">Advanced settings</span><label class="tgl" style="margin-left:auto">Default settings (recommended) <button class="tg on" id="def" aria-label="Default settings"></button></label></div>
+    <div class="lock off" id="lock">
+      <p class="sub-l">Conversion window <svg class="ic" viewBox="0 0 16 16"><use href="#i"/></svg></p>
+      <div style="display:flex;align-items:center;margin-top:9px"><div class="chips" id="win" style="margin-top:0"><span class="pill" id="pill"></span><button class="chip on" data-d="7">7 days</button><button class="chip" data-d="14">14 days</button><button class="chip" data-d="60">60 days</button><button class="chip" data-d="90">90 days (max)</button><button class="chip" data-d="c">Custom</button></div><label class="custom" id="cus"><input id="cn" type="number" min="1" max="90" value="30" aria-label="Custom days"> days</label></div>
+      <p class="sub-l">Upload triggers <svg class="ic" viewBox="0 0 16 16"><use href="#i"/></svg></p>
+      <div class="trig"><label class="tgl">Click ID (GCLID) <button class="tg on" data-t="Click ID"></button></label><label class="tgl">Email <button class="tg on" data-t="Email"></button></label><label class="tgl">Phone number <button class="tg on" data-t="Phone number"></button></label><span class="new">+ New trigger</span></div>
+    </div>
+    <p class="note" id="note"><svg class="ic" viewBox="0 0 16 16"><use href="#i"/></svg><span></span></p>
+  </section>
+</div>
+<p class="hint" id="hint"><i></i>Turn off Default settings to customize</p>
+<script>
+(function(){
+  var def=document.getElementById('def'),lock=document.getElementById('lock'),note=document.querySelector('#note span'),pill=document.getElementById('pill'),cus=document.getElementById('cus'),cn=document.getElementById('cn'),hint=document.getElementById('hint');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  function say(t){ var s=document.createElement('span'); s.innerHTML=t; note.replaceWith(s); note=s; }
+  function move(c){ pill.style.left=c.offsetLeft+'px'; pill.style.width=c.offsetWidth+'px'; }
+  function windowText(d){ return d==='c' ? 'Conversions up to <b>'+(cn.value||30)+' days</b> after the click are sent to Google.' : 'Conversions up to <b>'+d+' days</b> after the click are sent to Google.'+(d==='90'?' That is the longest Google Ads allows.':''); }
+  chips.forEach(function(c){ c.onclick=function(){ chips.forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); move(c); cus.classList.toggle('on',c.dataset.d==='c'); if(c.dataset.d==='c') setTimeout(function(){cn.focus();},300); say(windowText(c.dataset.d)); }; });
+  cn.oninput=function(){ var v=Math.max(1,Math.min(90,+cn.value||1)); say('Conversions up to <b>'+v+' days</b> after the click are sent to Google.'); };
+  document.querySelectorAll('.trig .tg').forEach(function(t){ t.onclick=function(e){ e.preventDefault(); var on=document.querySelectorAll('.trig .tg.on').length; if(t.classList.contains('on')&&on===1){ say('Keep at least one trigger on, so Funnel knows when to upload.'); return; } t.classList.toggle('on'); say(t.classList.contains('on') ? 'Rows with a new <b>'+t.dataset.t+'</b> now start an upload.' : 'Rows with a new <b>'+t.dataset.t+'</b> no longer start an upload.'); }; });
+  def.onclick=function(e){ e.preventDefault(); var on=!def.classList.contains('on'); def.classList.toggle('on',on); lock.classList.toggle('off',on); hint.classList.add('gone');
+    if(on){ chips.forEach(function(x){x.classList.toggle('on',x.dataset.d==='7');}); move(chips[0]); cus.classList.remove('on'); document.querySelectorAll('.trig .tg').forEach(function(t){t.classList.add('on');}); say('Using the recommended settings: a 7-day window, uploads on every identifier.'); }
+    else say('Custom settings are on. Pick a window and the triggers that fit your sales cycle.'); };
+  move(chips[0]); say('Using the recommended settings: a 7-day window, uploads on every identifier.');
+})();
+</script>
+</body></html>

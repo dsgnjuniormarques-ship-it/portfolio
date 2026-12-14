@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate · Navigation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.stage{width:640px;height:640px;position:relative;display:flex;align-items:center;gap:22px;padding:0 0 0 44px}
+.side{width:206px;height:584px;padding:14px;display:flex;flex-direction:column;gap:4px;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
+.top .acts{display:flex;gap:12px;color:var(--ink2)}
+.ws{border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:12.5px;color:var(--ink2);display:grid;gap:4px;margin-bottom:8px}
+.ws span{display:flex;gap:6px;align-items:center}
+.ws .ic{width:12px;height:12px}
+nav a{display:flex;align-items:center;gap:6px;padding:6px 6px;color:var(--ink2);font-size:12.5px;border-radius:4px;cursor:pointer;user-select:none}
+nav a i{font-style:normal;font-size:10px;color:var(--mute);margin-left:auto;transition:transform .3s var(--ease)}
+nav a.grp.open i{transform:rotate(90deg)}
+nav a:hover{background:#F4F4F3}
+.sub{display:grid;overflow:hidden;transition:grid-template-rows .45s var(--ease);grid-template-rows:1fr}
+.sub.closed{grid-template-rows:0fr}
+.sub>div{min-height:0;display:grid;gap:1px;padding:2px 0 6px}
+.sub a{color:var(--ink);position:relative}
+.sub a .ic{width:14px;height:14px;color:var(--ink2);transition:color .2s}
+.sub a.on{background:#EDEDEC}
+.sub a.on .ic{color:var(--ink)}
+.sub a.hov{background:#F4F4F3}
+.user{margin-top:auto;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:11.5px;display:flex;align-items:center;gap:6px}
+.av{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#7E8FE0,#2F3A7A)}
+.peek{width:300px;padding:22px 22px 20px;position:relative;transition:transform .45s var(--ease)}
+.peek::before{content:"";position:absolute;left:-7px;top:var(--y,50%);width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg);transition:top .45s var(--ease)}
+.peek .glyph{height:96px;border-radius:8px;background:#F6F7F6;margin-bottom:16px;position:relative;overflow:hidden}
+.peek .glyph svg{position:absolute;inset:0;width:100%;height:100%}
+.peek h3{font-size:16px;font-weight:700;margin:6px 0 6px}
+.peek p{font-size:13px;line-height:1.5;color:var(--ink2);min-height:58px}
+.peek .t{animation:pop .4s var(--ease)}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots b{width:14px;height:3px;border-radius:2px;background:#E2E3E1;transition:background .3s}
+.dots b.on{background:var(--ink)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="spark" viewBox="0 0 16 16"><path d="M7 1.5l1.2 3.3L11.5 6 8.2 7.2 7 10.5 5.8 7.2 2.5 6l3.3-1.2zM12.5 9.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol></svg>
+<div class="stage">
+  <aside class="side panel">
+    <div class="top">
+      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 1h5v14H1zM7 1h4v4H7zM12 1h3v3h-3zM7 6h4v4H7z" fill="#0B4D3B"/></svg>
+      <div class="acts"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><svg class="ic" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 018 0v4l1 1.5H3zM6.5 14h3"/></svg></div>
+    </div>
+    <div class="ws"><span><svg class="ic" viewBox="0 0 16 16"><path d="M3 14V2h10v12zM6 5h1M9 5h1M6 8h1M9 8h1M7 14v-3h2v3"/></svg>Northwind</span><span><svg class="ic" viewBox="0 0 16 16"><path d="M4 4h9v9H4zM2 11V2h9"/></svg>Northwind Master…</span></div>
+    <nav>
+      <a>Insights <i>›</i></a><a>Your data <i>›</i></a><a>Plan <i>›</i></a><a>Report <i>›</i></a><a>Measure <i>›</i></a>
+      <a class="grp open" id="grp">Activate <i>›</i></a>
+      <div class="sub" id="sub"><div id="items"></div></div>
+      <a>Export <i>›</i></a>
+    </nav>
+    <div class="user"><span class="av"></span>Alex Morgan</div>
+  </aside>
+  <section class="peek panel" id="peek" aria-live="polite"></section>
+</div>
+<p class="hint" id="hint"><i></i>Hover the Activate menu</p>
+<script>
+(function(){
+  var I={
+    signals:'<path d="M8 8a.8.8 0 100 .1M5.2 10.8a4 4 0 115.6 0M3 13a7 7 0 1110 0"/>',
+    enh:'<use href="#spark"/>',
+    aud:'<circle cx="5" cy="5" r="2"/><circle cx="11" cy="5" r="2"/><path d="M1.5 13c0-2.5 1.6-4 3.5-4s3.5 1.5 3.5 4M8 11c.5-1.3 1.6-2 3-2 1.9 0 3.5 1.5 3.5 4"/>',
+    jour:'<path d="M3 2v5a3 3 0 006 0V5a2 2 0 014 0v9M11 12l2 2 2-2"/>',
+    dq:'<circle cx="8" cy="6" r="4"/><path d="M5.5 9.5L5 15l3-1.5 3 1.5-.5-5.5"/>',
+    sec:'<path d="M8 1.5l5.5 2v4c0 3.5-2.5 6-5.5 7-3-1-5.5-3.5-5.5-7v-4z"/>'
+  };
+  var G={
+    signals:'<g fill="none" stroke="#2F5BD3" stroke-width="1.5"><circle cx="60" cy="48" r="5" fill="#2F5BD3"/><path d="M68 48h120" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1s" repeatCount="indefinite"/></path></g><rect x="190" y="32" width="40" height="32" rx="6" fill="#fff" stroke="#D7DAD8"/><path d="M202 48l5 5 10-11" stroke="#1F2421" stroke-width="1.6" fill="none"/>',
+    enh:'<g font-family="IBM Plex Mono,monospace" font-size="10" fill="#7C827E"><text x="34" y="40">a1f9…e7</text><text x="34" y="60">7c2b…90</text></g><rect x="112" y="30" width="110" height="36" rx="18" fill="#EEF3FB"/><text x="167" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#2F5BD3" font-family="Nunito Sans,sans-serif">+ recovered</text>',
+    aud:'<g fill="#D9DCDA"><circle cx="70" cy="48" r="10"/><circle cx="98" cy="48" r="10"/><circle cx="126" cy="48" r="10"/></g><g fill="#2F5BD3"><circle cx="154" cy="48" r="10"><animate attributeName="r" values="8;11;8" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="182" cy="48" r="10" opacity=".55"/></g>',
+    jour:'<path d="M30 62c30 0 30-28 60-28s30 28 60 28 30-28 60-28" fill="none" stroke="#2F5BD3" stroke-width="1.6"/><g fill="#fff" stroke="#1F2421" stroke-width="1.4"><circle cx="30" cy="62" r="5"/><circle cx="90" cy="34" r="5"/><circle cx="150" cy="62" r="5"/><circle cx="210" cy="34" r="5" fill="#1F2421"/></g>',
+    dq:'<g><rect x="40" y="30" width="160" height="8" rx="4" fill="#E2E3E1"/><rect x="40" y="30" width="138" height="8" rx="4" fill="#2F5BD3"/><rect x="40" y="50" width="160" height="8" rx="4" fill="#E2E3E1"/><rect x="40" y="50" width="96" height="8" rx="4" fill="#E8A13A"/></g><text x="208" y="38" font-size="10" fill="#7C827E" font-family="Nunito Sans">✓</text><text x="208" y="58" font-size="10" fill="#E8A13A" font-family="Nunito Sans">!</text>',
+    sec:'<path d="M120 22l26 9v18c0 15-11 25-26 30-15-5-26-15-26-30V31z" fill="#fff" stroke="#1F2421" stroke-width="1.5"/><path d="M110 49l7 7 13-14" fill="none" stroke="#2F5BD3" stroke-width="1.8"/>'
+  };
+  var items=[
+    ['signals','Signals','Send conversions from your CRM back to ad platforms, so bidding learns from real outcomes, not just clicks.'],
+    ['enh','Enhanced signals','Add hashed emails and phone numbers to recover the conversions that cookies miss.'],
+    ['aud','Audiences','Build audiences from your own data and keep them in sync with every ad platform.'],
+    ['jour','Customer journeys','See every step from first click to closed deal, in one timeline.'],
+    ['dq','Data quality','Spot missing identifiers and failed uploads before they cost you results.'],
+    ['sec','Coverage and security','Check which platforms are connected and how your data is protected.']
+  ];
+  var box=document.getElementById('items'),peek=document.getElementById('peek'),hint=document.getElementById('hint'),cur=-1,auto=true,timer;
+  box.innerHTML=items.map(function(it,k){return '<a data-k="'+k+'"'+(k?'':' class="on"')+'><svg class="ic" viewBox="0 0 16 16">'+I[it[0]]+'</svg>'+it[1]+'</a>';}).join('');
+  var links=[].slice.call(box.children);
+  function show(k){
+    if(k===cur) return; cur=k;
+    links.forEach(function(a,i){a.classList.toggle('hov',i===k&&!a.classList.contains('on'));});
+    var it=items[k];
+    peek.innerHTML='<div class="t"><div class="glyph"><svg viewBox="0 0 240 96">'+G[it[0]]+'</svg></div><span class="lbl">Activate</span><h3>'+it[1]+'</h3><p>'+it[2]+'</p></div><div class="dots">'+items.map(function(_,i){return '<b'+(i===k?' class="on"':'')+'></b>';}).join('')+'</div>';
+    var a=links[k],r=a.getBoundingClientRect(),pr=peek.getBoundingClientRect();
+    var y=r.top+r.height/2-pr.top; peek.style.setProperty('--y',Math.max(20,Math.min(pr.height-20,y))+'px');
+  }
+  function tick(){ if(!auto) return; show((cur+1)%items.length); timer=setTimeout(tick,2600); }
+  links.forEach(function(a,k){
+    a.addEventListener('mouseenter',function(){ auto=false; clearTimeout(timer); hint.classList.add('gone'); show(k); });
+    a.addEventListener('click',function(){ links.forEach(function(x){x.classList.remove('on','hov');}); a.classList.add('on'); show(k); });
+  });
+  document.getElementById('grp').addEventListener('click',function(){ this.classList.toggle('open'); document.getElementById('sub').classList.toggle('closed'); });
+  cur=-1; show(0); timer=setTimeout(tick,2600);
+})();
+</script>
+</body></html>
